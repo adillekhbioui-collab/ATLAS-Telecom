@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas Telecom Backbone</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; figures full width with their own scroll; reference tables scroll inside their box. */
+:root{
+  --bg:#f5f7f8; --panel:#ffffff; --fg:#16242b; --muted:#56666e; --line:#cdd6da;
+  --accent:#0b6e7a; --accent2:#8a4fbf; --accent3:#5c7d12; --warn:#b4541a; --soft:#e6eef0;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#10181c; --panel:#18242a; --fg:#e3ecef; --muted:#9aabb3; --line:#33444c;
+  --accent:#4cc3d1; --accent2:#c39bf0; --accent3:#a9d36b; --warn:#f0965a; --soft:#1e2d34; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#10181c; --panel:#18242a; --fg:#e3ecef; --muted:#9aabb3; --line:#33444c;
+  --accent:#4cc3d1; --accent2:#c39bf0; --accent3:#a9d36b; --warn:#f0965a; --soft:#1e2d34; color-scheme:dark }
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55}
+.wrap{max-width:980px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:44px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:30px} h2{font-size:22px} h3{font-size:13px;font-family:var(--mono);font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+p{margin:0;max-width:70ch} ul,ol{margin:0;padding-left:20px;max-width:72ch} li+li{margin-top:5px}
+a{color:var(--accent)} a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lede{color:var(--muted);font-size:16px}
+.stack{display:flex;flex-direction:column;gap:14px}
+section.block{border-top:2px solid var(--fg);padding-top:20px;display:flex;flex-direction:column;gap:16px}
+.tag{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.04em}
+.note{border-left:3px solid var(--warn);padding:8px 12px;background:var(--soft);max-width:76ch}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:660px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-family:var(--mono);font-weight:500;font-size:12px;color:var(--muted)}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{font-family:var(--mono);font-size:11px;padding:1px 7px;border-radius:9px;border:1px solid currentColor;white-space:nowrap}
+.emu{color:var(--accent)} .sim{color:var(--warn)} .orc{color:var(--muted)}
+.you{color:var(--accent)} .dflt{color:var(--accent2)} .open{color:var(--warn)}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);padding:12px}
+figure .scroll svg{width:100%;height:auto;display:block;color:var(--fg)}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px;max-width:84ch}
+svg text{font-family:var(--mono);font-size:12px;fill:currentColor}
+svg .n{fill:var(--panel);stroke:currentColor;stroke-width:1.3}
+svg .ns{fill:var(--panel);stroke:var(--warn);stroke-width:1.4;stroke-dasharray:5 4}
+svg .fr{fill:var(--soft);stroke:var(--line);stroke-width:1}
+svg .l{stroke:currentColor;stroke-width:1.3;fill:none}
+svg .a{stroke:var(--accent);stroke-width:2;fill:none}
+svg .a2{stroke:var(--accent2);stroke-width:2;fill:none}
+svg .a3{stroke:var(--accent3);stroke-width:2;fill:none}
+svg .d{stroke-dasharray:6 4}
+svg .w{stroke:var(--warn);stroke-width:2;fill:none}
+svg .sega{fill:var(--soft);stroke:var(--accent);stroke-width:1.5}
+svg .segm{fill:var(--soft);stroke:var(--accent3);stroke-width:1.5}
+svg .ta{fill:var(--accent)} svg .ta2{fill:var(--accent2)} svg .ta3{fill:var(--accent3)} svg .tw{fill:var(--warn)} svg .tm{fill:var(--muted);font-size:11px}
+code{font-family:var(--mono);font-size:.9em}
+</style>
+</head><body>
+
+<div class="wrap">
+
+<header class="stack">
+  <span class="tag">NET / WAN-Project · project brief · v3 · 2026-11-13</span>
+  <h1>Atlas Telecom Backbone</h1>
+  <p class="lede">You play the network engineering team of a small Moroccan operator. You build its backbone, sell a private WAN to two business customers whose addresses overlap, carry 5G mobile traffic over the same backbone, then make it survive failures and congestion.</p>
+  <p class="note"><strong>Changed since v2.</strong> Your decisions are recorded (Containerlab, Internet breakout in R2, Hyper-V left on). R0 is now a setup check, because public test results show this exact stack working. Only R0 and R1 are committed; the rest is confirmed after R1. The configuration snippet moved out: commands belong to the build sessions. A plain-language model and a glossary were added.</p>
+</header>
+
+<section class="block">
+  <h2>The project in six sentences</h2>
+  <ol>
+    <li>An operator owns a set of routers in several cities: its <strong>backbone</strong>.</li>
+    <li>Inside the backbone, routers forward traffic by short numeric tags called <strong>labels</strong> instead of looking up IP addresses. That is MPLS.</li>
+    <li>Because the core only reads labels, the operator can carry many customers over the same routers and keep each one <strong>private</strong>, even when two customers use identical IP addresses. That is an MPLS VPN.</li>
+    <li>A mobile network is one more customer of that backbone: a <strong>5G base station</strong> in one city reaches the <strong>5G core</strong> in another city through its own VPN.</li>
+    <li>An operator is judged on what happens when things go wrong, so you break links and overload the core, and <strong>measure</strong> the result.</li>
+    <li>Everything is rebuilt from a Git repository with one command, so anyone can check your work.</li>
+  </ol>
+</section>
+
+<section class="block">
+  <h2>How the backbone is layered</h2>
+  <p>This is the mental model for the whole project. Each layer only works if the one below it works, which is also the order you build and debug in.</p>
+  <figure><div class="scroll">
+  <svg viewBox="0 0 860 262" role="img" aria-label="Three stacked layers: reachability by OSPF at the bottom, labels by LDP in the middle, VPN services by BGP on top carrying RED, BLUE and MOBILE; each upper layer needs the one below">
+    <defs><marker id="up" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="currentColor"/></marker></defs>
+    <rect class="n" x="20" y="14" width="700" height="62"/>
+    <text x="36" y="38">3 · Services: PE routers exchange customer routes, tagged per VPN</text>
+    <text class="tm" x="36" y="58">protocol: BGP (VPNv4)</text>
+    <rect class="sega" x="430" y="46" width="60" height="22"/><text class="ta" x="460" y="62" text-anchor="middle">RED</text>
+    <rect class="n" x="500" y="46" width="60" height="22" style="stroke:var(--accent2)"/><text class="ta2" x="530" y="62" text-anchor="middle">BLUE</text>
+    <rect class="segm" x="570" y="46" width="76" height="22"/><text class="ta3" x="608" y="62" text-anchor="middle">MOBILE</text>
+    <text x="740" y="42">R2, R3</text>
+    <path class="l" marker-end="url(#up)" d="M370 100 L370 80"/><text class="tm" x="382" y="94">needs</text>
+    <rect class="n" x="20" y="102" width="700" height="58"/>
+    <text x="36" y="126">2 · Labels: every path gets a label; core routers switch on labels only</text>
+    <text class="tm" x="36" y="146">protocol: LDP</text>
+    <text x="740" y="136">R1</text>
+    <path class="l" marker-end="url(#up)" d="M370 184 L370 164"/><text class="tm" x="382" y="178">needs</text>
+    <rect class="n" x="20" y="186" width="700" height="58"/>
+    <text x="36" y="210">1 · Reachability: every core router learns a path to every other</text>
+    <text class="tm" x="36" y="230">protocol: OSPF, which you already know</text>
+    <text x="740" y="220">R1</text>
+  </svg></div>
+  <figcaption>Read bottom-up. OSPF lets the routers find each other. LDP attaches a label to each of those paths. BGP then tells the edge routers which customer routes exist and which VPN each belongs to. When something fails, you check layer 1 first, then 2, then 3.</figcaption></figure>
+</section>
+
+<section class="block">
+  <h2>The scenario</h2>
+  <p>Atlas Telecom (AS 65000) has points of presence in Kénitra, Casablanca and Tangier and sells three things over one backbone:</p>
+  <ul>
+    <li><strong>Enterprise VPN.</strong> A bank (RED) and a retail chain (BLUE) each get a private WAN. Both use <code>10.10.1.0/24</code> in Kénitra, on the same provider router. RED's Casablanca site also gives the whole bank its Internet access.</li>
+    <li><strong>Mobile backhaul.</strong> A 5G cell site in Tangier reaches the 5G core in the Casablanca data centre through its own VPN.</li>
+    <li><strong>Carrier-grade behaviour.</strong> A core link failure moves traffic in under a second. Under congestion, mobile traffic keeps priority over bulk transfers.</li>
+  </ul>
+  <figure><div class="scroll">
+  <svg viewBox="0 0 1010 430" role="img" aria-label="Atlas Telecom topology: five core routers PE1, P1, P2, PE2, PE3; RED and BLUE customers both at PE1 with the same subnet; RED Casablanca site and the 5G core at PE2, both with a NAT exit to a simulated Internet; BLUE Tangier site and a simulated gNB at PE3; one core link marked for failure tests">
+    <rect class="fr" x="270" y="50" width="395" height="320"/><text x="282" y="72">Atlas Telecom core · AS 65000</text>
+    <rect class="n" x="290" y="200" width="90" height="44"/><text x="335" y="219" text-anchor="middle">PE1</text><text class="tm" x="335" y="236" text-anchor="middle">Kénitra</text>
+    <rect class="n" x="435" y="105" width="80" height="40"/><text x="475" y="130" text-anchor="middle">P1</text>
+    <rect class="n" x="435" y="295" width="80" height="40"/><text x="475" y="320" text-anchor="middle">P2</text>
+    <rect class="n" x="555" y="100" width="100" height="50"/><text x="605" y="121" text-anchor="middle">PE2</text><text class="tm" x="605" y="138" text-anchor="middle">Casablanca DC</text>
+    <rect class="n" x="555" y="290" width="100" height="50"/><text x="605" y="311" text-anchor="middle">PE3</text><text class="tm" x="605" y="328" text-anchor="middle">Tangier</text>
+    <path class="l" d="M380 210 L435 135 M380 234 L435 305 M475 145 L475 295 M515 125 L555 125 M515 315 L555 315 M605 150 L605 290"/>
+    <path class="w" d="M528 118 L542 132 M542 118 L528 132"/><text class="tw" x="535" y="104" text-anchor="middle">cut</text>
+    <text class="tm" x="440" y="358" text-anchor="middle">OSPF area 0 · LDP · iBGP VPNv4 between PEs</text>
+
+    <rect class="n" x="30" y="150" width="170" height="44"/><text x="115" y="168" text-anchor="middle">RED bank · Kénitra</text><text class="tm" x="115" y="185" text-anchor="middle">10.10.1.0/24</text>
+    <rect class="n" x="30" y="255" width="170" height="44"/><text x="115" y="273" text-anchor="middle">BLUE retail · Kénitra</text><text class="tm" x="115" y="290" text-anchor="middle">10.10.1.0/24</text>
+    <path class="a" d="M200 172 L290 212"/><text class="ta" x="208" y="160">eBGP AS 65101</text>
+    <path class="a2" d="M200 277 L290 234"/><text class="ta2" x="212" y="300">OSPF in VRF</text>
+
+    <rect class="n" x="700" y="58" width="180" height="44"/><text x="790" y="76" text-anchor="middle">RED bank · Casablanca</text><text class="tm" x="790" y="93" text-anchor="middle">10.10.2.0/24</text>
+    <rect class="n" x="700" y="140" width="180" height="50"/><text x="790" y="160" text-anchor="middle">Open5GS 5G core</text><text class="tm" x="790" y="177" text-anchor="middle">AMF · SMF · UPF</text>
+    <rect class="n" x="700" y="255" width="180" height="44"/><text x="790" y="273" text-anchor="middle">BLUE retail · Tangier</text><text class="tm" x="790" y="290" text-anchor="middle">10.10.3.0/24</text>
+    <rect class="ns" x="700" y="330" width="180" height="50"/><text x="790" y="350" text-anchor="middle">gNB + UE (UERANSIM)</text><text class="tm" x="790" y="367" text-anchor="middle">cell site, simulated radio</text>
+    <path class="a" d="M655 112 L700 82"/>
+    <path class="a3" d="M655 140 L700 165"/>
+    <path class="a2" d="M655 302 L700 277"/>
+    <path class="a3 d" d="M655 330 L700 355"/>
+
+    <rect class="n" x="912" y="58" width="88" height="44"/><text x="956" y="76" text-anchor="middle">Internet</text><text class="tm" x="956" y="93" text-anchor="middle">simulated</text>
+    <path class="l" d="M880 80 L912 80 M880 158 L940 102"/>
+    <text class="tm" x="896" y="72" text-anchor="middle">NAT</text><text class="tm" x="928" y="140">NAT</text>
+
+    <path class="a" d="M290 410 L320 410"/><text x="328" y="414">VRF RED</text>
+    <path class="a2" d="M420 410 L450 410"/><text x="458" y="414">VRF BLUE</text>
+    <path class="a3" d="M555 410 L585 410"/><text x="593" y="414">VRF MOBILE</text>
+  </svg></div>
+  <figcaption>Five routers form the provider core; customers attach only to PE (provider edge) routers. PE1 holds two customers with the identical subnet. RED's Casablanca site translates the whole bank's traffic to the Internet, so the Kénitra branch reaches the Internet through the VPN. The 5G core has its own Internet exit for phone traffic. Cutting P1–PE2 forces Kénitra-to-Casablanca traffic through P2 and PE3.</figcaption></figure>
+  <div class="scroll"><table>
+    <tr><th>Item</th><th>Proposed plan</th></tr>
+    <tr><td>Provider AS</td><td>65000</td></tr>
+    <tr><td>Loopbacks (/32)</td><td>PE1 10.255.0.1 · PE2 10.255.0.2 · PE3 10.255.0.3 · P1 10.255.0.11 · P2 10.255.0.12</td></tr>
+    <tr><td>Core links</td><td>/31s carved from 10.0.0.0/24</td></tr>
+    <tr><td>RED</td><td>eBGP to the PE (AS 65101) · RD and RT 65000:100 · sites 10.10.1.0/24, 10.10.2.0/24 · Internet exit at Casablanca</td></tr>
+    <tr><td>BLUE</td><td>OSPF to the PE · RD and RT 65000:200 · sites 10.10.1.0/24, 10.10.3.0/24</td></tr>
+    <tr><td>MOBILE</td><td>RD and RT 65000:300 · gNB behind PE3 · 5G core behind PE2 · UE pool 10.45.0.0/16 (Open5GS default)</td></tr>
+  </table></div>
+</section>
+
+<section class="block">
+  <h2>Terms you will meet</h2>
+  <div class="scroll"><table>
+    <tr><th>Term</th><th>Plain meaning</th><th>First used</th></tr>
+    <tr><td>P router</td><td>Provider core router. Knows nothing about customers; switches labels only.</td><td class="num">R1</td></tr>
+    <tr><td>PE router</td><td>Provider edge. Where customers plug in; holds one private routing table per customer.</td><td class="num">R1</td></tr>
+    <tr><td>CE router</td><td>Customer edge. The customer's own router, facing the operator.</td><td class="num">R2</td></tr>
+    <tr><td>Label, LSP</td><td>A short number that says "forward me along this path". The path is a label-switched path.</td><td class="num">R1</td></tr>
+    <tr><td>LDP</td><td>The protocol neighbours use to tell each other which label they chose for each path.</td><td class="num">R1</td></tr>
+    <tr><td>VRF</td><td>A separate routing table inside one router. One per customer on a PE.</td><td class="num">R0</td></tr>
+    <tr><td>RD, RT</td><td>RD makes two customers' identical prefixes distinct. RT decides which VRFs receive a route.</td><td class="num">R2</td></tr>
+    <tr><td>VPNv4, MP-BGP</td><td>BGP extended to carry customer routes together with their RD, RT and a label.</td><td class="num">R2</td></tr>
+    <tr><td>gNB, UE</td><td>5G base station and phone. Both simulated in this lab.</td><td class="num">R3</td></tr>
+    <tr><td>AMF, SMF, UPF</td><td>5G core functions: registration, session control, and the gateway that forwards user traffic.</td><td class="num">R3</td></tr>
+    <tr><td>GTP-U</td><td>The tunnel that carries a phone's packets between the base station and the UPF.</td><td class="num">R3</td></tr>
+    <tr><td>BFD</td><td>A fast "are you alive" check between routers, so failures are noticed in milliseconds.</td><td class="num">R4</td></tr>
+  </table></div>
+</section>
+
+<section class="block">
+  <h2>What runs where</h2>
+  <figure><div class="scroll">
+  <svg viewBox="0 0 860 330" role="img" aria-label="Platform stack: Windows laptop runs VMware Workstation, Wireshark and VS Code; VMware runs an Ubuntu VM with the Linux kernel MPLS and VRF features and Containerlab; Containerlab runs FRR routers, Linux hosts, Open5GS and the simulated UERANSIM">
+    <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="currentColor"/></marker></defs>
+    <rect class="fr" x="10" y="10" width="840" height="82"/><text x="22" y="30">Your laptop · Windows 10 · Ryzen 7 4700U · 16 GB</text>
+    <rect class="n" x="30" y="42" width="230" height="36"/><text x="145" y="65" text-anchor="middle">VMware Workstation Pro</text>
+    <rect class="n" x="300" y="42" width="160" height="36"/><text x="380" y="65" text-anchor="middle">Wireshark</text>
+    <rect class="n" x="500" y="42" width="200" height="36"/><text x="600" y="65" text-anchor="middle">VS Code · Remote-SSH</text>
+    <path class="l" marker-end="url(#ar)" d="M145 78 L145 118"/><text class="tm" x="152" y="106">runs</text>
+    <path class="a" marker-end="url(#ar)" d="M380 118 L380 80"/><text class="ta" x="388" y="106">live capture over SSH</text>
+    <path class="l" marker-end="url(#ar)" d="M600 78 L600 118"/><text class="tm" x="607" y="106">edit, deploy over SSH</text>
+    <rect class="fr" x="10" y="120" width="840" height="198"/><text x="22" y="140">Ubuntu Server 24.04 VM · 8 GB · 6 vCPU</text>
+    <rect class="n" x="30" y="152" width="390" height="36"/><text x="225" y="175" text-anchor="middle">Linux kernel: MPLS · VRF · SCTP · tc</text>
+    <rect class="n" x="440" y="152" width="390" height="36"/><text x="635" y="175" text-anchor="middle">Docker + Containerlab · topology in Git</text>
+    <text class="tm" x="30" y="214">containers, wired by virtual Ethernet links</text>
+    <rect class="n" x="30" y="225" width="190" height="60"/><text x="125" y="250" text-anchor="middle">FRRouting × 9</text><text class="tm" x="125" y="268" text-anchor="middle">P, PE and CE routers</text>
+    <rect class="n" x="235" y="225" width="180" height="60"/><text x="325" y="250" text-anchor="middle">Linux hosts × 4</text><text class="tm" x="325" y="268" text-anchor="middle">ping · iperf3 · curl</text>
+    <rect class="n" x="430" y="225" width="190" height="60"/><text x="525" y="250" text-anchor="middle">Open5GS</text><text class="tm" x="525" y="268" text-anchor="middle">5G core functions</text>
+    <rect class="ns" x="635" y="225" width="195" height="60"/><text class="tw" x="732" y="250" text-anchor="middle">UERANSIM</text><text class="tm" x="732" y="268" text-anchor="middle">gNB + UE, radio simulated</text>
+    <text class="tm" x="30" y="306">solid outline: real software (emulation) · dashed: simulator</text>
+  </svg></div>
+  <figcaption>Windows keeps only the tools you look through. The Ubuntu VM exists because the routers are Linux programs that need a Linux kernel to forward packets, and Windows has none. Every router, host and 5G function is a container sharing that one kernel.</figcaption></figure>
+  <div class="scroll"><table>
+    <tr><th>Component</th><th>Role</th><th>Kind</th><th>Limit to know</th></tr>
+    <tr><td>VMware Workstation Pro</td><td>Runs the Ubuntu VM</td><td><span class="pill orc">hypervisor</span></td><td>Slower while Hyper-V or Memory integrity is on. R0 measures whether that matters.</td></tr>
+    <tr><td>Ubuntu Server 24.04</td><td>Lab host; its kernel does the forwarding</td><td><span class="pill orc">OS</span></td><td>MPLS support must be switched on. R0 checks it.</td></tr>
+    <tr><td>Containerlab</td><td>Starts and wires the containers from one file</td><td><span class="pill orc">orchestrator</span></td><td>No canvas; its VS Code extension draws the topology.</td></tr>
+    <tr><td>FRRouting 10.x</td><td>All P, PE and CE routers</td><td><span class="pill emu">emulated</span></td><td>Software forwarding, so timings are lab timings. No vendor name.</td></tr>
+    <tr><td>Linux hosts</td><td>Customer PCs and traffic generators</td><td><span class="pill emu">emulated</span></td><td>None that matter.</td></tr>
+    <tr><td>Open5GS</td><td>5G standalone core</td><td><span class="pill emu">emulated</span></td><td>Many parts. Packaged as two lab nodes (control, UPF); that packaging is the first R3 test.</td></tr>
+    <tr><td>UERANSIM</td><td>One base station, one or more phones</td><td><span class="pill sim">simulated</span></td><td>No physical radio layers. You learn the core and transport side of 5G, not RF.</td></tr>
+    <tr><td>Wireshark</td><td>Reads captures streamed from any lab link</td><td><span class="pill orc">tool</span></td><td>Needs SSH access to the VM.</td></tr>
+  </table></div>
+  <p>Estimated memory inside the VM: 4 to 5 GB of the 8 GB given to it. R0 replaces that estimate with a measurement.</p>
+</section>
+
+<section class="block">
+  <h2>One packet across the backbone</h2>
+  <p>The capture you should be able to explain field by field at the end of R3.</p>
+  <figure><div class="scroll">
+  <svg viewBox="0 0 900 236" role="img" aria-label="A UE packet travels UE, gNB, PE3, P2, PE2, UPF; on the PE3 to P2 link the frame carries Ethernet, two MPLS labels, an outer IP and UDP header, GTP-U, and the UE's inner IP packet, adding roughly 44 to 52 bytes">
+    <rect class="ns" x="20" y="20" width="110" height="40"/><text x="75" y="45" text-anchor="middle">UE</text>
+    <rect class="ns" x="165" y="20" width="110" height="40"/><text x="220" y="45" text-anchor="middle">gNB</text>
+    <rect class="n" x="310" y="20" width="110" height="40"/><text x="365" y="45" text-anchor="middle">PE3</text>
+    <rect class="n" x="455" y="20" width="110" height="40"/><text x="510" y="45" text-anchor="middle">P2</text>
+    <rect class="n" x="600" y="20" width="110" height="40"/><text x="655" y="45" text-anchor="middle">PE2</text>
+    <rect class="n" x="745" y="20" width="110" height="40"/><text x="800" y="45" text-anchor="middle">UPF</text>
+    <path class="l" d="M130 40 L165 40 M275 40 L310 40 M565 40 L600 40 M710 40 L745 40"/>
+    <path class="a" d="M420 40 L455 40"/>
+    <text class="tm" x="147" y="80" text-anchor="middle">radio over UDP</text>
+    <text class="tm" x="292" y="80" text-anchor="middle">GTP-U into VRF</text>
+    <text class="ta" x="437" y="80" text-anchor="middle">VPN + LDP label</text>
+    <text class="tm" x="582" y="80" text-anchor="middle">VPN label only</text>
+    <text class="tm" x="727" y="80" text-anchor="middle">plain IP</text>
+    <path class="l" d="M90 120 L90 114 L250 114 L250 120"/><text class="ta" x="170" y="108" text-anchor="middle">where vs. which VPN</text>
+    <rect class="n" x="20" y="124" width="70" height="46"/><text x="55" y="145" text-anchor="middle">Eth</text><text class="tm" x="55" y="161" text-anchor="middle">14</text>
+    <rect class="sega" x="90" y="124" width="80" height="46"/><text x="130" y="145" text-anchor="middle">LDP</text><text class="tm" x="130" y="161" text-anchor="middle">4</text>
+    <rect class="sega" x="170" y="124" width="80" height="46"/><text x="210" y="145" text-anchor="middle">VPN</text><text class="tm" x="210" y="161" text-anchor="middle">4</text>
+    <rect class="segm" x="250" y="124" width="100" height="46"/><text x="300" y="145" text-anchor="middle">IP outer</text><text class="tm" x="300" y="161" text-anchor="middle">20</text>
+    <rect class="segm" x="350" y="124" width="80" height="46"/><text x="390" y="145" text-anchor="middle">UDP</text><text class="tm" x="390" y="161" text-anchor="middle">8 · 2152</text>
+    <rect class="segm" x="430" y="124" width="90" height="46"/><text x="475" y="145" text-anchor="middle">GTP-U</text><text class="tm" x="475" y="161" text-anchor="middle">8–16 · TEID</text>
+    <rect class="n" x="520" y="124" width="100" height="46"/><text x="570" y="145" text-anchor="middle">IP inner</text><text class="tm" x="570" y="161" text-anchor="middle">UE → web</text>
+    <rect class="n" x="620" y="124" width="260" height="46"/><text x="750" y="152" text-anchor="middle">payload</text>
+    <path class="l" d="M90 178 L90 186 L520 186 L520 178"/>
+    <text x="305" y="206" text-anchor="middle">added in transit: 8 MPLS + 20 IP + 8 UDP + 8–16 GTP-U ≈ 44–52 bytes</text>
+    <text class="tm" x="305" y="224" text-anchor="middle">a full 1500-byte phone packet no longer fits a 1500-byte core link</text>
+  </svg></div>
+  <figcaption>The frame as captured on the PE3–P2 link (sizes in bytes). The outer label says where in the core the packet goes; the inner label tells PE2 which VPN it belongs to. Green headers are 5G tunnelling; teal headers are the operator's MPLS. The extra bytes create the MTU problem real operators face, which R3 reproduces and fixes.</figcaption></figure>
+</section>
+
+<section class="block">
+  <h2>Releases</h2>
+  <p>Each release ends finished, verified with saved evidence, and presentable on its own. This table says what each one delivers; the step-by-step plan is a separate document. Dates are self-checks at 10 h/week, with near zero hours in exam week and 15–20 h in the free week after it.</p>
+  <div class="scroll"><table>
+    <tr><th>Release</th><th>You build</th><th>You can then show</th><th>Hours</th><th>Target</th><th>Status</th></tr>
+    <tr><td><strong>R0</strong> Setup check</td><td>The VM, Containerlab, and a three-router mini-lab with one VPN</td><td>The platform works on this laptop; measured memory and VM speed</td><td class="num">6</td><td class="num">Nov 13–17</td><td>Committed</td></tr>
+    <tr><td><strong>R1</strong> Core</td><td>The five-router backbone forwarding on labels</td><td>Label tables traced hop by hop; a label in a capture; traffic surviving a link cut</td><td class="num">20</td><td class="num">Nov 18–Dec 1</td><td>Committed</td></tr>
+    <tr><td colspan="6"><strong>Gate after R1:</strong> a written go/no-go on R2 to R5. By then you have built layers 1 and 2 yourself and can judge the rest.</td></tr>
+    <tr><td><strong>R2</strong> Enterprise VPN</td><td>RED and BLUE with overlapping addresses; RED's Internet breakout (NAT, ACL, default route into the VPN); core protected from customers</td><td>Same-customer traffic passes, cross-customer fails; two labels in a capture; the Kénitra branch browsing through Casablanca</td><td class="num">28 + 5 report</td><td class="num">Dec 2–21</td><td>Planned</td></tr>
+    <tr><td colspan="6"><strong>Dec 21 checkpoint:</strong> report and demo of R0 to R2. That needs about 59 h against roughly 56 available, so the report may cover R2 as partly verified. Exams Dec 28–Jan 3.</td></tr>
+    <tr><td><strong>R3</strong> Mobile backhaul</td><td>5G core and simulated cell site at opposite ends of the backbone</td><td>A phone registers and reaches the Internet; the MPLS-plus-GTP capture; the MTU failure reproduced, then fixed</td><td class="num">25</td><td class="num">Dec 22–Jan 13</td><td>Planned, confirm after R2</td></tr>
+    <tr><td><strong>R4</strong> Resilience and QoS</td><td>Fast failure detection; priority for mobile traffic; a deliberately degraded core link</td><td>Loss during a link cut, before and after; congestion with and without the policy</td><td class="num">20</td><td class="num">Jan 14–31</td><td>Planned</td></tr>
+    <tr><td><strong>R5</strong> Operations and portfolio</td><td>Central logs and time, a script that verifies the whole lab, final report, 5-minute video</td><td>One command rebuilds and checks everything</td><td class="num">12</td><td class="num">Feb 1–7</td><td>Planned</td></tr>
+    <tr><td>Optional: Ansible</td><td>Router configurations generated from one data file and pushed automatically</td><td>Add a customer site by editing one file</td><td class="num">+8–10</td><td class="num">to mid-Feb</td><td>Decide after R3</td></tr>
+    <tr><td colspan="3"><strong>Total</strong></td><td class="num"><strong>~116</strong> (~125 with Ansible)</td><td class="num">≈ 2.7–3 months</td><td></td></tr>
+  </table></div>
+  <div class="stack">
+    <h3>What R0 checks</h3>
+    <ul>
+      <li>The Ubuntu kernel's MPLS support is loaded and each router accepts labelled packets on its core links.</li>
+      <li>FRR's routing processes (OSPF, LDP, BGP, BFD) are enabled in each router.</li>
+      <li>Two edge routers form an LDP session through a core router, and a host in a VPN reaches the far host.</li>
+      <li>A capture on a core link shows two labels.</li>
+      <li>Whether Linux's reverse-path filter must be relaxed for VPN traffic (reported, not confirmed).</li>
+      <li>The router image includes the full traffic-control tool that R4 needs.</li>
+      <li>Memory used and how responsive the VM is with Hyper-V on.</li>
+    </ul>
+    <p>If the MPLS data plane does not work within the 6 hours, the fallback is Arista cEOS for the core routers. The public tests show it passing the same features.</p>
+  </div>
+</section>
+
+<section class="block">
+  <h2>Decision record</h2>
+  <div class="scroll"><table>
+    <tr><th>Topic</th><th>Choice</th><th>Whose</th><th>Revisit when</th></tr>
+    <tr><td>Direction</td><td>Telecom operator backbone built on MPLS. No SOC or pure-security work. New concepts, not reuse of the VoIP or IDS projects.</td><td><span class="pill you">your decision</span></td><td></td></tr>
+    <tr><td>Lab host</td><td>Ubuntu VM in VMware Workstation</td><td><span class="pill you">your decision</span></td><td>If R0 shows the VM is too slow: dual boot</td></tr>
+    <tr><td>Lab tool</td><td>Containerlab</td><td><span class="pill you">your decision</span></td><td></td></tr>
+    <tr><td>Hyper-V, Memory integrity</td><td>Leave on; measure in R0</td><td><span class="pill you">your decision</span></td><td>After R0's measurement</td></tr>
+    <tr><td>Internet breakout</td><td>In R2, at RED's Casablanca site</td><td><span class="pill you">your decision</span></td><td></td></tr>
+    <tr><td>CLAUDE.md</td><td>Stays as you wrote it</td><td><span class="pill you">your decision</span></td><td></td></tr>
+    <tr><td>Core routing protocol</td><td>OSPF</td><td><span class="pill dflt">my default</span></td><td>Month three, as a learning swap to IS-IS</td></tr>
+    <tr><td>Router software</td><td>FRRouting everywhere; docs keep a Cisco IOS column</td><td><span class="pill dflt">my default</span></td><td>Before PFA applications, if the CV needs a vendor name (one Arista router, about 5 h)</td></tr>
+    <tr><td>Core hardening</td><td>Session authentication and an ACL keeping customers out of the core, about 3 h inside R2</td><td><span class="pill dflt">my default</span></td><td>You can veto it</td></tr>
+    <tr><td>R3 content</td><td>5G mobile backhaul</td><td><span class="pill open">open</span></td><td>Confirm after R2</td></tr>
+    <tr><td>Ansible</td><td>Optional add-on to R5</td><td><span class="pill open">open</span></td><td>Decide after R3</td></tr>
+    <tr><td>End date</td><td>Early or mid February</td><td><span class="pill open">open</span></td><td>Set in the plan; follows the Ansible choice</td></tr>
+  </table></div>
+</section>
+
+<section class="block">
+  <h2>How it uses your course and curriculum</h2>
+  <div class="scroll"><table>
+    <tr><th>Course topic</th><th>Source</th><th>Where it appears</th></tr>
+    <tr><td>WAN architecture: MPLS VPN, Internet access</td><td>Vol. 2, Ch. 14</td><td>The project builds the provider side of the service this chapter describes</td></tr>
+    <tr><td>OSPF</td><td>Vol. 1, Ch. 19–21</td><td>Core routing (R1); BLUE's customer-to-provider protocol (R2)</td></tr>
+    <tr><td>ACLs</td><td>Vol. 2, Ch. 2–3</td><td>Protecting the core; filtering at RED's Internet exit (R2)</td></tr>
+    <tr><td>NAT/PAT</td><td>Vol. 2, Ch. 10</td><td>RED's Internet breakout (R2); the 5G gateway (R3)</td></tr>
+    <tr><td>Securing devices</td><td>Vol. 2, Ch. 5</td><td>Authenticated routing sessions (R2)</td></tr>
+    <tr><td>Management, control and data planes</td><td>CCNA Security, Ch. 10</td><td>The frame for R2's core hardening</td></tr>
+    <tr><td>Routing protocol authentication, control-plane protection</td><td>CCNA Security, Ch. 13</td><td>OSPF and BGP authentication, protecting routers from customer traffic (R2)</td></tr>
+    <tr><td>Firewall fundamentals, NAT/PAT</td><td>CCNA Security, Ch. 14</td><td>RED's Internet breakout (R2)</td></tr>
+    <tr><td>Management plane: SSH, syslog, NTP, SNMP</td><td>CCNA Security, Ch. 11</td><td>Operations view (R5)</td></tr>
+    <tr><td>QoS</td><td>Vol. 2, Ch. 11</td><td>Marking at the edge, queuing in the core (R4)</td></tr>
+    <tr><td>Syslog, NTP</td><td>Vol. 2, Ch. 9</td><td>Operations view (R5)</td></tr>
+    <tr><td>Virtualization, automation, Ansible</td><td>Vol. 2, Ch. 15–19</td><td>The lab itself; verification script (R5); Ansible if chosen</td></tr>
+    <tr><td>IPv6</td><td>Vol. 1, Ch. 22–25</td><td>Not in scope. IPv6 VPNs on FRR are doubtful: the public test suite marks them unsupported.</td></tr>
+  </table></div>
+  <p><strong>Deliberately left out:</strong> port security, DHCP snooping, STP, VLAN design and HSRP. They protect a customer's LAN, not an operator's core.</p>
+  <p><strong>Curriculum fit</strong> (from module titles only): S7 <em>Réseaux Etendus et Protocoles</em> and <em>Ingénierie des Réseaux Fixes et Mobiles</em>; S8 <em>Connectivité Cellulaire et Réseaux Mobiles Avancés</em> and <em>SDN/Cloud et Virtualisation</em>; S9 <em>Systèmes 5G et Environnements Intelligents</em>.</p>
+</section>
+
+<section class="block">
+  <h2>What you will be able to defend</h2>
+  <ul>
+    <li>Why does an MPLS VPN packet need two labels, and what does each one mean?</li>
+    <li>What is the difference between a route distinguisher and a route target?</li>
+    <li>How do two customers use the same subnet on the same router without conflict?</li>
+    <li>How does a branch reach the Internet through another site of the same VPN?</li>
+    <li>How does a 5G base station reach its core in an operator network, and what is inside a GTP-U packet?</li>
+    <li>Why did a 1500-byte packet from a phone fail, and which two fixes exist?</li>
+    <li>How long did failover take before and after BFD, and how did you measure it?</li>
+    <li>What would you change to run this on real Cisco or Nokia hardware?</li>
+  </ul>
+</section>
+
+<section class="block">
+  <h2>Career value and how certain it is</h2>
+  <ul>
+    <li><strong>Evidence for.</strong> MPLS, BGP, OSPF and VPN are named together in the GSM Al Maghrib junior network role (Casablanca, Nov 2026), the INEOS PFE (MPLS, 2025) and the remote ServerHub junior role.</li>
+    <li><strong>Evidence missing.</strong> I found no technical network internship posting from Maroc Telecom, inwi or Orange Maroc, and no posting labelled PFA. That matters less than it sounds: you plan to contact people directly, so the project has to hold up in a conversation with an engineer, not pass a keyword filter. No posting I read asks for 5G core skills at junior level.</li>
+    <li><strong>Certainty.</strong> Moderate for integrators and junior network roles; low for operator PFAs, where the case rests on how operator networks are built, not on ads.</li>
+    <li><strong>Known weakness.</strong> The same ads filter on Cisco, Juniper and Fortinet by name, and this lab has none of them.</li>
+  </ul>
+</section>
+
+<section class="block">
+  <h2>Risks</h2>
+  <ul>
+    <li><strong>Hours.</strong> About 116 h is 2.7 months at your minimum pace, more than the 2 to 2.5 you named. R3 is the estimate most likely to be low.</li>
+    <li><strong>5G core complexity.</strong> Many components that each fail in their own way. Mitigation: get a plain single-machine setup working first, then move it behind the backbone.</li>
+    <li><strong>QoS on labelled traffic.</strong> Possible on paper with Linux traffic control; I have not seen it done in this kind of lab. Mitigation: a 2-hour test opens R4; if it fails, QoS is applied at the edge before labelling and the report says so.</li>
+    <li><strong>Theory beyond CCNA.</strong> MPLS VPN and 5G are each a course of their own. Mitigation: reading is scoped per release.</li>
+    <li><strong>Hand-built configurations.</strong> The public tests prove the features work in generated labs. Yours are written by hand, which is the point, and will fail in ways theirs do not.</li>
+  </ul>
+</section>
+
+<section class="block">
+  <h2>Deferred and rejected</h2>
+  <div class="scroll"><table>
+    <tr><th>Option</th><th>Verdict</th><th>Reason</th></tr>
+    <tr><td>Segment routing</td><td>Defer</td><td>The modern replacement for LDP. Strongest month-three upgrade, once LDP is understood.</td></tr>
+    <tr><td>Grafana dashboards</td><td>Defer</td><td>Good for the demo video, about 8–12 h. Competes with Ansible for the same hours.</td></tr>
+    <tr><td>5G network slicing demo</td><td>Defer</td><td>A natural extension of R3 once one phone works end to end.</td></tr>
+    <tr><td>Route reflector, L2VPN, IS-IS</td><td>Defer</td><td>Each adds theory without changing the demo.</td></tr>
+    <tr><td>IPsec backup path, firewall VM, IDS</td><td>Skip</td><td>Removed with your decision on pure security.</td></tr>
+    <tr><td>Cisco IOL images</td><td>Reject</td><td>Cisco's free lab tier includes them but prohibits use outside its own tool, and caps it at 5 nodes.</td></tr>
+    <tr><td>netlab (generates lab configs)</td><td>Reject</td><td>It would write the configurations you are meant to learn.</td></tr>
+    <tr><td>GNS3, WSL2, vJunos, SR Linux for this lab</td><td>Reject</td><td>Covered in v2: heavier, missing kernel features, Intel-only, or licensed.</td></tr>
+  </table></div>
+</section>
+
+<section class="block">
+  <h2>Confidence and blind spots</h2>
+  <ul>
+    <li>Nothing here has run on your laptop yet. R0 is where estimates become measurements.</li>
+    <li>Hour figures are estimates. Past the R1 gate they should be re-estimated from your real pace.</li>
+    <li>The reverse-path filter, Open5GS packaging and traffic-control claims come from another assistant's review and are unverified; they are listed as test items.</li>
+    <li>Both CCNA volumes are read from your copies. CCNA Security chapter numbers come from the table of contents you pasted; the chapters themselves are read when R2 starts.</li>
+    <li>The curriculum fit rests on module titles, not syllabi.</li>
+  </ul>
+</section>
+
+<section class="stack">
+  <h2>Sources</h2>
+  <ul>
+    <li><a href="https://tests.netlab.tools/_html/frr-clab-mpls">netlab test results: FRR 10.7.1 on Containerlab, MPLS and VPN (2026-10-02)</a></li>
+    <li><a href="https://tests.netlab.tools/_html/eos-clab-mpls">netlab test results: Arista cEOS on Containerlab, MPLS and VPN</a></li>
+    <li><a href="https://netlab.tools/caveats">netlab platform caveats</a></li>
+    <li><a href="https://developer.cisco.com/docs/modeling-labs/cml-free/">Cisco CML-Free terms</a></li>
+    <li><a href="https://www.redhat.com/en/blog/mpls-tc-linux-kernel">Red Hat: MPLS with Linux traffic control</a></li>
+    <li><a href="https://containerlab.dev/manual/wireshark">Containerlab packet capture options</a></li>
+    <li><a href="https://github.com/aligungr/UERANSIM/wiki/Feature-Set">UERANSIM feature set</a></li>
+    <li><a href="https://www.rekrute.com/offre-emploi-ingenieur-reseaux-junior-recrutement-gsm-al-maghrib-casablanca-188303.html">GSM Al Maghrib, Ingénieur Réseaux Junior</a></li>
+    <li><a href="https://www.dreamjob.ma/stage/stage-pfe-en-reseaux-et-telecoms-a-casablanca-rejoignez-ineos/">INEOS, PFE Réseaux et Télécoms</a></li>
+    <li><a href="https://serverhubhr.applytojob.com/apply/oPypulb2ug/Junior-Network-Engineer">ServerHub, Junior Network Engineer (remote)</a></li>
+  </ul>
+</section>
+
+</div>
+</body></html>

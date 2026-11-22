@@ -1,0 +1,78 @@
+# Decisions
+
+Full records: date, choice, reason, alternatives rejected. `CLAUDE.md` keeps the one-line version.
+"Whose" says who made the call: **Adil** (decided) or **Claude default** (proposed, accepted as a working default, revisitable).
+
+## 2026-11-12: Personal long-term project
+- **Whose:** Adil.
+- **Choice:** the WAN module project becomes a personal project of about 2 months at 10 h/week or more. The Dec 21 module submission is a checkpoint (professor approved).
+- **Reason:** real skill and credible work for internships matter more than the module grade.
+- **Replaces:** the 39 h module budget.
+
+## 2026-11-12: English only
+- **Whose:** Adil.
+- **Choice:** report, docs, README, configs, comments and demo are in English, including the report for the professor.
+
+## 2026-11-16: Direction is a telecom operator backbone on MPLS
+- **Whose:** Adil.
+- **Choice:** Atlas Telecom: an IP/MPLS backbone selling a private WAN to two customers with overlapping addresses, carrying 5G backhaul, and measured under failure and congestion (brief v3).
+- **Reason:** MPLS is what operators run; fits the telecom track (S8 *Connectivité Cellulaire*, *SDN/Cloud et Virtualisation*; S9 *Systèmes 5G*); almost all of it is new to Adil.
+- **Rejected:** A, secure multi-site WAN with detection (pure security; overlaps AEGIS). C, WAN as code (networking stays shallow). D, call-centre voice WAN (repeats the Secure VoIP PFM).
+
+## 2026-11-13: Lab platform: Ubuntu VM in VMware, Containerlab
+- **Whose:** Adil.
+- **Choice:** one Ubuntu Server VM in VMware Workstation; all routers, hosts and 5G functions as containers started by Containerlab from one topology file.
+- **Reason:** the routers are Linux programs that need a Linux kernel with MPLS and VRF support; the topology file lives in Git so anyone can rebuild the lab.
+- **Rejected:** GNS3 (needs its own VM anyway, topology not a plain file in Git). WSL2 (as far as known, its kernel lacks MPLS modules). Dual boot (kept as a fallback if the VM is too slow).
+
+## 2026-11-13: Hyper-V and Memory integrity left on
+- **Whose:** Adil.
+- **Choice:** no Windows changes; R0 measures whether the VM is fast enough.
+- **Reason:** nothing in an all-container lab needs nested virtualization; changing those settings risks a BitLocker recovery prompt.
+
+## 2026-11-13: Router software is FRRouting
+- **Whose:** Claude default.
+- **Choice:** FRR for every P, PE and CE router. Docs keep a Cisco IOS column for each feature.
+- **Reason:** free, IOS-like CLI, documented and publicly tested MPLS/L3VPN support on Containerlab.
+- **Rejected:** Cisco IOL (licensed for use inside Cisco Modeling Labs only, 5-node free tier). Juniper vJunos-router (Intel only, not supported inside a VM). Nokia SR Linux for MPLS VPN (needs a licence file).
+- **Kept as options:** Arista cEOS as the fallback if R0 fails, or as one extra router for a vendor name (about 5 h).
+
+## 2026-11-13: Core routing protocol is OSPF
+- **Whose:** Claude default.
+- **Choice:** OSPF area 0 in the core.
+- **Reason:** already known, so R1 problems are MPLS problems.
+- **Deferred:** IS-IS, as a learning swap in month three.
+
+## 2026-11-13: R2 includes an Internet breakout
+- **Whose:** Adil.
+- **Choice:** RED's Casablanca site gives the whole bank Internet access: NAT, an ACL, and a default route sent into the VPN.
+- **Reason:** brings NAT and ACLs into the Dec 21 checkpoint and is a common real design.
+
+## 2026-11-13: Core hardening in R2
+- **Whose:** Claude default (vetoable).
+- **Choice:** about 3 h for authenticated routing sessions and an ACL keeping customers out of the core.
+- **Reason:** an operator core reachable by customers is a broken design; uses CCNA Security Ch. 10 and 13.
+
+## 2026-11-16: Flexible guided learning, light evidence
+- **Whose:** Adil.
+- **Choice:** build sessions follow the loop in `plan.md` section 1 as a default, not a script. Adil's word is enough when he says a check passed; saved evidence only for the 3–5 report items per release, as text or capture files.
+- **Reason:** understanding is the goal; proving every step costs time without teaching anything.
+
+## 2026-11-16: Internship search by direct outreach
+- **Whose:** Adil.
+- **Choice:** contact people directly rather than apply to postings.
+- **Effect on the project:** it must hold up in a conversation with an engineer, not pass a keyword filter, so a vendor name on the CV matters less.
+
+## 2026-11-22: Lab VM memory
+- **Whose:** Adil (measured).
+- **Choice:** the laptop can give the lab VM at least 7–8 GB; the lab stays on this laptop.
+
+## 2026-11-22: Project separated from the course folder
+- **Whose:** Adil.
+- **Choice:** the project lives in `Ci_RST_S3\ATLAS-Telecom` with its own CLAUDE.md, session log and claude.ai Project ("Networking"). The course stays in `Ci_RST_S3\NET` with a new claude.ai Project.
+- **Reason:** working on the project from inside the course folder was confusing.
+- **Replaces:** the 2026-11-11 decision that one Claude project at `NET/` covers both.
+
+## Open
+- R3 as 5G mobile backhaul: confirm at Gate 2.
+- Ansible: decide at Gate 3.

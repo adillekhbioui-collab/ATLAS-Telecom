@@ -1,0 +1,10 @@
+# Project history: other assistants' suggestions, brief v2, review conversations.
+# Kept locally, never published.
+_archive/
+
+# Obsidian vault settings, if this folder is opened as a vault.
+.obsidian/
+
+# Windows system files.
+Thumbs.db
+desktop.ini
