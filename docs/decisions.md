@@ -95,6 +95,12 @@ Full records: date, choice, reason, alternatives rejected. `CLAUDE.md` keeps the
 - **Choice:** Git, VM and editor setup get ready-to-run commands; the predict/hint loop is kept for networking concepts. Explanations use the scenario and visuals.
 - **Reason:** no time to learn Git from scratch; learning effort goes to the networking.
 
+## 2026-11-26: Personal notes stay out of Git
+- **Whose:** Adil.
+- **Choice:** `Ticket Notes/` is ignored by Git. A note worth publishing is rewritten for a reader and added to `docs/concepts/`, only when Adil asks.
+- **Reason:** the notes are personal; publishing them as they are is not appropriate, but some will deserve a public version.
+- **Rejected:** ignore rules with per-file exceptions (easy to leak a note by mistake); a separate private notes repository (more setup than needed).
+
 ## Open
 - R3 as 5G mobile backhaul: confirm at Gate 2.
 - Ansible: decide at Gate 3.

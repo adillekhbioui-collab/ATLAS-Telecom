@@ -8,3 +8,6 @@ _archive/
 # Windows system files.
 Thumbs.db
 desktop.ini
+
+# Personal notes (Obsidian). Notes worth publishing are rewritten into docs/concepts/.
+Ticket Notes/
