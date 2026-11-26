@@ -60,3 +60,20 @@
 **Where we stopped:** files are written. Adil still has to delete the three duplicated originals, then move and rename the folder.
 
 **Next step:** after the move, new session attached to `ATLAS-Telecom`: R0 step 0.1 (initialise Git, first commit), then 0.2 (Ubuntu Server VM).
+
+## [project] 2026-11-26 — R0 step 0.1 done; process for keeping files current
+
+**Goal:** catch up on the Git work done in between, and agree how plans and notes stay current without per-step reports.
+
+**Done**
+- Gap filled from `git log`: a separate session initialised Git, added `README.md` and `.gitattributes`, made three commits and pushed `main` to https://github.com/adillekhbioui-collab/ATLAS-Telecom. `_archive/` and `.obsidian/` are ignored. Step 0.1 is done.
+- Agreed the "one home per fact, update as we go" process. Written into `CLAUDE.md` ("Keeping files current") and saved to project memory (process only).
+- `docs/plan.md`: Progress table added at the top; section 12 lists `README.md`, `Ticket Notes/`, `docs/network.md`, `docs/releases/`.
+
+**Decisions (Adil):** per-step walkthrough studying costs too much time; start building now. Files are kept current with the process above. Concept notes go in `Ticket Notes/` (his existing folder), not a new `notes/` folder.
+
+**Files changed:** `CLAUDE.md` (Status, Decisions, new section, File map), `docs/plan.md`, `docs/decisions.md` (process decision), `session-log.md`. Should have changed but didn't: none.
+
+**Where we stopped:** R0 step 0.1 done. No VM or lab yet.
+
+**Next step:** R0 step 0.2: build the Ubuntu Server VM in VMware (7–8 GB RAM), reach it by SSH from Windows and from VS Code Remote-SSH.

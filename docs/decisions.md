@@ -73,6 +73,11 @@ Full records: date, choice, reason, alternatives rejected. `CLAUDE.md` keeps the
 - **Reason:** working on the project from inside the course folder was confusing.
 - **Replaces:** the 2026-11-11 decision that one Claude project at `NET/` covers both.
 
+## 2026-11-26: Keeping files current; build over per-step study
+- **Whose:** Adil.
+- **Choice:** each kind of fact has one home, updated when it happens and committed (table in `CLAUDE.md`, "Keeping files current"). Concept notes go in `Ticket Notes/`. No per-step reports.
+- **Reason:** per-step walkthrough study cost too much time; files must stay current without extra sessions of bookkeeping.
+
 ## Open
 - R3 as 5G mobile backhaul: confirm at Gate 2.
 - Ansible: decide at Gate 3.

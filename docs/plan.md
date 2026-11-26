@@ -1,31 +1,42 @@
 # Atlas Telecom Backbone: execution plan
 
 - **Version:** 1 (2026-11-16)
-- **Status:** planned. Nothing is configured or verified yet.
+- **Status:** see the Progress table below.
 - **Brief:** `../proposals/atlas-telecom-brief-v3.html` (scenario, topology, decisions, risks)
 - **Scope of this file:** the order of work, what each step produces, and how we know it is done. No commands; those come in the build sessions.
 
 Committed: **R0 and R1** (26 h). R2 to R5 are planned and confirmed at the gates below.
 
+## Progress
+
+Updated when a step starts or finishes (planned / in progress / done).
+
+| Release | Step | Status | Date |
+| ------- | ---- | ------ | ---- |
+| R0 | 0.1 Git repository, first commit, GitHub | done | 2026-11-26 |
+| R0 | 0.2 Ubuntu VM, SSH, VS Code | next | |
+| R0 | 0.3 to 0.6 | planned | |
+| R1 to R5 | all | planned | |
+
 ## 1. How every build session runs
 
 You asked for guided learning, not command-copying. Each step in this plan follows the same loop:
 
-| Stage | What happens | Who leads |
-|---|---|---|
-| 1. Ticket | The step starts as a realistic request: a customer order, a NOC incident, a manager's question | Claude |
-| 2. Concept | Only the theory this ticket needs, with a diagram, 10–15 minutes | Claude |
-| 3. Predict | Before anything is typed, you say what you expect to see and why | You |
-| 4. Build | You type. Claude gives the goal and hints, not a finished configuration | You |
-| 5. Verify | You pick the check that proves it, run it, and save the evidence | You |
-| 6. Break and fix | Claude breaks something or asks you to. You diagnose bottom-up: reachability, labels, services | You |
-| 7. Explain back | One interview-style question, answered in your own words, goes into your notes | You |
+| Stage            | What happens                                                                                   | Who leads |
+| ---------------- | ---------------------------------------------------------------------------------------------- | --------- |
+| 1. Ticket        | The step starts as a realistic request: a customer order, a NOC incident, a manager's question | Claude    |
+| 2. Concept       | Only the theory this ticket needs, with a diagram, 10–15 minutes                               | Claude    |
+| 3. Predict       | Before anything is typed, you say what you expect to see and why                               | You       |
+| 4. Build         | You type. Claude gives the goal and hints, not a finished configuration                        | You       |
+| 5. Verify        | You pick the check that proves it, run it, and save the evidence                               | You       |
+| 6. Break and fix | Claude breaks something or asks you to. You diagnose bottom-up: reachability, labels, services | You       |
+| 7. Explain back  | One interview-style question, answered in your own words, goes into your notes                 | You       |
 
 **The loop is a default, not a script.** Learning comes before the schedule. Stages can be skipped, merged or reordered when that serves understanding: a concept you already know gets a two-minute check instead of a lesson; a topic that turns out deeper than planned gets an extra session; you can ask to go straight to building, or to stop and explore a side question. Hours and dates in this plan are rough guides, not targets to protect.
 
 Rules that keep it honest:
 
-- **Hints come in three levels:** a question, then the concept to look at, then the exact place. Full answers only after a real attempt.
+- **Hints come in three levels:** a question, then the concept to look at, then the exact place. Full answers can be provided to the user even if he didn't do a single attempt, after all u can attempt on something if it was completely new.
 - **A wrong prediction is the useful part.** We stop and find out why before moving on.
 - **Your word is enough during sessions.** When you say a check passed, it passed; no proof to Claude.
 - **Evidence only where the report needs it:** about three to five items per release, the ones in each release's "You can then show" line in the brief. Copied terminal text or a saved capture file, not screenshots. Everything else in `verification.md` is one line: test, expected, observed.
@@ -38,20 +49,20 @@ Sessions are about 2 to 3 hours. The step hours below include concept, build, br
 
 Self-checks at 10 h/week from Nov 16, near zero hours in exam week (Dec 28–Jan 3) and about 17 h in the free week after it.
 
-| Release | Hours | Running total | Target |
-|---|---|---|---|
-| R0 Setup check | 6 | 6 | Nov 16–19 |
-| R1 Core | 20 | 26 | Nov 20–Dec 3 |
-| **Gate 1** | | | Dec 3 |
-| R2 Enterprise VPN, steps 2.1–2.6 | 21 | 47 | Dec 4–17 |
-| Checkpoint report and demo | 5 | 52 | Dec 17–21 |
-| R2 remaining steps 2.7–2.9 | 7 | 59 | Dec 22–27 |
-| **Gate 2** | | | Dec 27 |
-| R3 Mobile backhaul | 25 | 84 | Jan 4–16 |
-| **Gate 3** | | | Jan 16 |
-| R4 Resilience and QoS | 20 | 104 | Jan 17–30 |
-| R5 Operations and portfolio | 12 | 116 | Jan 31–Feb 8 |
-| Optional: Ansible | 8–10 | ~125 | to Feb 15 |
+| Release                          | Hours | Running total | Target       |
+| -------------------------------- | ----- | ------------- | ------------ |
+| R0 Setup check                   | 6     | 6             | Nov 16–19    |
+| R1 Core                          | 20    | 26            | Nov 20–Dec 3 |
+| **Gate 1**                       |       |               | Dec 3        |
+| R2 Enterprise VPN, steps 2.1–2.6 | 21    | 47            | Dec 4–17     |
+| Checkpoint report and demo       | 5     | 52            | Dec 17–21    |
+| R2 remaining steps 2.7–2.9       | 7     | 59            | Dec 22–27    |
+| **Gate 2**                       |       |               | Dec 27       |
+| R3 Mobile backhaul               | 25    | 84            | Jan 4–16     |
+| **Gate 3**                       |       |               | Jan 16       |
+| R4 Resilience and QoS            | 20    | 104           | Jan 17–30    |
+| R5 Operations and portfolio      | 12    | 116           | Jan 31–Feb 8 |
+| Optional: Ansible                | 8–10  | ~125          | to Feb 15    |
 
 **Dates are guides.** Learning depth wins over the calendar. The Dec 21 hand-in covers whatever is working by Dec 17, labelled honestly; R2 may well be unfinished then, and that is fine.
 
@@ -80,14 +91,14 @@ R4 needs only R2, so it can run before or without R3.
 
 **Ticket:** "Before we order hardware for the new backbone, show me the design works in a lab."
 
-| Step | Work | Done when | Hours |
-|---|---|---|---|
-| 0.1 | Turn the project folder into a Git repository: check what `.gitignore` excludes, make the first commit, optionally create a private GitHub repository | First commit exists and `_archive/` is not in it | 0.5 |
-| 0.2 | Build the Ubuntu VM in VMware; reach it from Windows by SSH and from VS Code | You edit a file in the VM from VS Code | 1.5 |
-| 0.3 | Install Docker and Containerlab; switch on the kernel's MPLS support; start a two-node test lab | Two containers ping each other | 1 |
-| 0.4 | Mini-lab: edge, core, edge. Routing and label distribution between them | The edges have a label session through the core | 1.5 |
-| 0.5 | Add one VPN with a host on each side | Host reaches host; a capture on the core link shows two labels | 1 |
-| 0.6 | Measure memory and VM responsiveness; check the reverse-path filter question and the traffic-control tool; write the R0 result | `verification.md` has the R0 entries and a go or fallback decision | 0.5 |
+| Step | Work                                                                                                                                                  | Done when                                                          | Hours |
+| ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | ----- |
+| 0.1  | Turn the project folder into a Git repository: check what `.gitignore` excludes, make the first commit, optionally create a private GitHub repository | First commit exists and `_archive/` is not in it                   | 0.5   |
+| 0.2  | Build the Ubuntu VM in VMware; reach it from Windows by SSH and from VS Code                                                                          | You edit a file in the VM from VS Code                             | 1.5   |
+| 0.3  | Install Docker and Containerlab; switch on the kernel's MPLS support; start a two-node test lab                                                       | Two containers ping each other                                     | 1     |
+| 0.4  | Mini-lab: edge, core, edge. Routing and label distribution between them                                                                               | The edges have a label session through the core                    | 1.5   |
+| 0.5  | Add one VPN with a host on each side                                                                                                                  | Host reaches host; a capture on the core link shows two labels     | 1     |
+| 0.6  | Measure memory and VM responsiveness; check the reverse-path filter question and the traffic-control tool; write the R0 result                        | `verification.md` has the R0 entries and a go or fallback decision | 0.5   |
 
 **Fallback:** if labelled forwarding does not work within the 6 hours, the core routers switch to Arista cEOS and R1 starts from there.
 
@@ -239,6 +250,8 @@ Already in place:
 - `CLAUDE.md`: project rules, status, decisions.
 - `session-log.md`: one entry per session, at the folder root.
 - `.gitignore`: keeps `_archive/`, `.obsidian/` and Windows system files out of Git.
+- `README.md`: public front page on GitHub.
+- `Ticket Notes/`: Adil's notes, including five-line concept notes.
 - `docs/plan.md`: this file.
 - `docs/decisions.md`: date, choice, reason, alternatives rejected. Seeded from the brief's decision record.
 - `docs/verification.md`: one line per test (test, expected, observed); an evidence file only for the items the report needs.
@@ -248,5 +261,9 @@ Already in place:
 Created during the build:
 
 - `docs/visuals/`: explanatory diagrams.
+- `docs/network.md`: live reference of addresses, AS numbers, VRFs, RDs/RTs and links (R1 step 1.1).
+- `docs/releases/Rn.md`: one write-up per finished release (feeds the report and README).
+
+Which file gets updated when: see "Keeping files current" in `CLAUDE.md`.
 - `lab/`: the topology file and router configurations (R0).
 - `evidence/`: captures and saved outputs for the report (R0).

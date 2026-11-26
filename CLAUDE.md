@@ -25,11 +25,11 @@ The course material lives in a separate folder, `C:\Users\Adill\Documents\Ci_RST
 - Hardware: laptop (Windows 10, Ryzen 7 4700U, 16 GB RAM) and a high-end second machine (specs to record). only my laptop can run GNS3/VMs/Docker and heavy softwares; size labs to the machine that hosts them. if adding the desktop to the project doesnt give a huge additive value, then there is no need to include it. i also have an arduino R3 and some basic electronics compenents, I also got two home routers provided by my ISP (not sure if they would be useful)
 - Laptop memory: 4.1 GB is hardware-reserved, so about 11.9 GB is usable. Checked 2026-11-22: at least 7–8 GB can be freed for the lab VM.
 
-## Status (2026-11-22)
+## Status (2026-11-26)
 - Direction chosen: Atlas Telecom MPLS operator backbone. Brief: `proposals/atlas-telecom-brief-v3.html`. Plan: `docs/plan.md`. Decisions: `docs/decisions.md`.
-- Planning is complete. No Git history, VM or lab exists yet.
-- GitHub repository (remote `origin`, set in R0 step 0.1): https://github.com/adillekhbioui-collab/ATLAS-Telecom
-- Next: R0, step 0.1 (initialise Git, first commit), then step 0.2 (Ubuntu Server VM in VMware).
+- R0 step 0.1 done: Git initialised, `README.md` added, pushed to GitHub (remote `origin`): https://github.com/adillekhbioui-collab/ATLAS-Telecom
+- No VM or lab exists yet.
+- Next: R0, step 0.2 (Ubuntu Server VM in VMware, reached by SSH and VS Code).
 
 ## Decisions
 <!-- One line each: date, decision, reason. Full records (reasons, alternatives) go in docs/decisions.md. -->
@@ -44,6 +44,7 @@ The course material lives in a separate folder, `C:\Users\Adill\Documents\Ci_RST
 - 2026-11-16: internships will be sought by direct outreach, not formal applications.
 - 2026-11-22: the laptop can give the lab VM at least 7–8 GB; the lab stays on this laptop.
 - 2026-11-22: the project moved out of `NET/` into this folder, with its own CLAUDE.md, session log and claude.ai Project ("Networking", now project-only). The course gets a new claude.ai Project. Replaces the 2026-11-11 decision that one Claude project at `NET/` covers both.
+- 2026-11-26: files are kept current by the process in "Keeping files current" below. No per-step reports: they cost too much time.
 
 ## Open questions
 - R3 as 5G backhaul (decide after R2); Ansible (decide after R3).
@@ -81,14 +82,36 @@ History, kept out of Git: the earlier assistant's project suggestions (`_archive
 - Plan portfolio evidence alongside the build: topology, reproducible configs/scripts, connectivity and security tests, failure-and-recovery demos, short tradeoff notes. Help me state what I personally did and can defend in an interview.
 - Links: standard Markdown links `[text](path)`, never Obsidian `[[wiki-links]]`, because GitHub does not render them. If I make this folder an Obsidian vault, turn off "Use [[Wikilinks]]" in its settings; `.obsidian/` stays out of Git.
 
+## Keeping files current
+Each kind of fact has exactly one home. Update it the moment the event happens, not later, and commit it to Git.
+
+| When this happens | It goes here | Who |
+|---|---|---|
+| Something is decided | `docs/decisions.md` (full record) + one line in Decisions above | Claude, after my OK |
+| An address, AS number, VRF or link is chosen or configured | `docs/network.md`: the live reference, overwritten not appended (created in R1 step 1.1) | Claude |
+| A router is configured | `lab/` (topology, configs) + a Git commit | Claude |
+| A check passes or fails | one line in `docs/verification.md` | Claude |
+| A step starts or finishes | the Progress table in `docs/plan.md` (planned / in progress / done) | Claude |
+| The plan changes (scope, order, hours) | `docs/plan.md` + one sentence in the session log saying why | Claude, after my OK |
+| A concept clicks | `Ticket Notes/<concept>.md`, five lines: problem it solves here, how it works, verify command, mistake made, Cisco equivalent | Claude drafts, I correct |
+| A release is finished | `docs/releases/Rn.md` (becomes report chapters and README) | Claude drafts, I edit |
+| The session ends ("wrap up") | `session-log.md` entry + proposed Status edits | Claude |
+
+- Commit after each finished step, message like `R1 step 1.3: OSPF across the core`.
+- At wrap-up, before the log entry, list which of these files changed this session and which should have but didn't.
+- At session start, if the last session has no log entry, compare `session-log.md` with `git log` and fill the gap first.
+- Frozen files: `proposals/` (the brief) and `_archive/`. Never edit them; supersede them. Everything in `docs/` is live.
+- Project facts live only in these files, never only in Claude's memory.
+
 ## Career evidence
 - Targets: PFA internships in network security or telecom, starting with Moroccan operators and network integrators.
 - When a recommendation rests on career value, cite real internship or junior postings and say how certain that evidence is.
 
 ## File map
-- `CLAUDE.md`: this file. `session-log.md`: session history.
+- `CLAUDE.md`: this file. `session-log.md`: session history. `README.md`: public front page on GitHub.
 - Remote: https://github.com/adillekhbioui-collab/ATLAS-Telecom (`origin`). `_archive/` never goes there.
-- `docs/`: plan, decisions, verification, visuals.
+- `docs/`: plan, decisions, verification, visuals; later `network.md` (R1) and `releases/`.
+- `Ticket Notes/`: my notes (Obsidian), including concept notes.
 - `proposals/`: the current brief (v3).
 - `_archive/`: history, excluded from Git (rule above).
 - `lab/` and `evidence/`: created in R0 (topology, router configs; captures and saved outputs).
