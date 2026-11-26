@@ -77,3 +77,25 @@
 **Where we stopped:** R0 step 0.1 done. No VM or lab yet.
 
 **Next step:** R0 step 0.2: build the Ubuntu Server VM in VMware (7–8 GB RAM), reach it by SSH from Windows and from VS Code Remote-SSH.
+
+## [project] 2026-11-22 → 2026-11-26 — R0 steps 0.1 and 0.2 built
+
+**Goal:** initialise Git and connect GitHub (0.1); build the lab VM and reach it from Windows (0.2).
+
+**Done**
+- Folder move checked: `_archive/` holds `suggestions/`, `agent feedback/`, `plan-b-atlas-telecom.html`; `proposals/` holds only the v3 brief.
+- Found a stray, empty Git repo at `C:\Users\Adill\.git` (no commits, no remote) that every Git command had been using; `git init` inside `ATLAS-Telecom` fixed the project. Renaming the stray repo to `.git-stray-backup` was suggested; not confirmed as done.
+- Remote `origin` = private GitHub repo; first README written (only R0 marked in progress, the rest planned); `.gitattributes` (`* text=auto eol=lf`) added.
+- New VM `atlas-lab` in VMware: Ubuntu Server 24.04.5 LTS, kernel 6.8, 7 GB RAM, 4 vCPU, 40 GB disk (root LV resized from 19 GB to 37 GB in the installer), NAT, IP 192.168.202.131 (DHCP). Hostname typo `altas-lab` fixed.
+- SSH key login from Windows (`~/.ssh/config` host `atlas-lab`); VS Code Remote-SSH connected. Antigravity dropped for this (uses more RAM).
+- VM clone at `~/ATLAS-Telecom`, using a repository deploy key (read/write) on GitHub.
+
+**Decisions (Adil):** new VM rather than reusing the Asterisk VM (kept for the Secure VoIP PFM oral); Ubuntu Server 24.04.5, no GUI; two clones synced through GitHub (Windows for docs, VM for `lab/`, pull before work, push after); a deploy key for the VM; Git gets direct commands, guided learning is for networking; explanations should use scenarios and visuals.
+
+**Files changed:** `CLAUDE.md` (remote URL), `README.md`, `.gitattributes`, `docs/plan.md` (Progress), `docs/verification.md` (R0 lines), `session-log.md`. Should have changed but didn't (waiting for OK): `docs/decisions.md`, `CLAUDE.md` Status and Decisions.
+
+**Open:** VS Code file-edit check not confirmed; `Ticket Notes/` is not in `.gitignore`, so the next `git add .` will commit it; the VM IP comes from DHCP and may change.
+
+**Where we stopped:** 0.2 done; nothing installed in the VM beyond updates and Git.
+
+**Next step:** R0 step 0.3: install Docker and Containerlab in the VM, load the MPLS kernel modules, start a two-node test lab; add Containerlab's lab working folder to `.gitignore` first.

@@ -78,6 +78,23 @@ Full records: date, choice, reason, alternatives rejected. `CLAUDE.md` keeps the
 - **Choice:** each kind of fact has one home, updated when it happens and committed (table in `CLAUDE.md`, "Keeping files current"). Concept notes go in `Ticket Notes/`. No per-step reports.
 - **Reason:** per-step walkthrough study cost too much time; files must stay current without extra sessions of bookkeeping.
 
+## 2026-11-26: Lab VM is a new Ubuntu Server 24.04.5 VM
+- **Whose:** Adil.
+- **Choice:** a new VMware VM `atlas-lab`: Ubuntu Server 24.04.5 LTS without GUI, 7 GB RAM, 4 vCPU, 40 GB thin disk, NAT networking.
+- **Reason:** 24.04 is on Containerlab's tested list; no desktop saves RAM for the lab; a clean VM gives a known starting state.
+- **Rejected:** reusing the existing Ubuntu VM (desktop install, too small, and it holds the Asterisk setup needed for the Secure VoIP PFM oral). Ubuntu 26.04 (not on Containerlab's tested list yet). Bridged networking (VM exposed on whatever network the laptop joins, IP changes).
+
+## 2026-11-26: Two Git clones synced through GitHub
+- **Whose:** Adil.
+- **Choice:** the Windows clone holds docs and is the copy Claude reads; the VM clone `~/ATLAS-Telecom` holds `lab/` and runs Containerlab. Pull before working, push after. The VM authenticates with a repository deploy key (read/write).
+- **Reason:** lab files must be on the VM to run; docs stay where Claude can reach them.
+- **Rejected:** a VMware shared folder (known trouble with Linux permissions, line endings and Docker mounts; not tested here). An account-wide SSH key on the VM (broader access than this repo needs).
+
+## 2026-11-26: Direct commands for tooling, guided learning for networking
+- **Whose:** Adil.
+- **Choice:** Git, VM and editor setup get ready-to-run commands; the predict/hint loop is kept for networking concepts. Explanations use the scenario and visuals.
+- **Reason:** no time to learn Git from scratch; learning effort goes to the networking.
+
 ## Open
 - R3 as 5G mobile backhaul: confirm at Gate 2.
 - Ansible: decide at Gate 3.
