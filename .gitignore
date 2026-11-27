@@ -11,3 +11,7 @@ desktop.ini
 
 # Personal notes (Obsidian). Notes worth publishing are rewritten into docs/concepts/.
 Ticket Notes/
+
+# Containerlab lab folders (clab-<lab-name>/), created next to the topology file at deploy.
+# Generated per-lab state: node data, inventories, certificates. Never committed.
+clab-*/

@@ -49,6 +49,7 @@ The course material lives in a separate folder, `C:\Users\Adill\Documents\Ci_RST
 - 2026-11-26: new VM `atlas-lab`, Ubuntu Server 24.04.5 without GUI; the Asterisk VM stays untouched for the Secure VoIP PFM oral.
 - 2026-11-26: two Git clones synced through GitHub (Windows for docs, VM for the lab); the VM uses a repository deploy key.
 - 2026-11-26: Git and tooling get direct commands; guided learning is for networking. Explanations use scenarios and visuals.
+- 2026-11-26: `Ticket Notes/` stays out of Git; notes worth publishing are rewritten into `docs/concepts/` on request.
 
 ## Open questions
 - R3 as 5G backhaul (decide after R2); Ansible (decide after R3).
@@ -97,7 +98,8 @@ Each kind of fact has exactly one home. Update it the moment the event happens, 
 | A check passes or fails | one line in `docs/verification.md` | Claude |
 | A step starts or finishes | the Progress table in `docs/plan.md` (planned / in progress / done) | Claude |
 | The plan changes (scope, order, hours) | `docs/plan.md` + one sentence in the session log saying why | Claude, after my OK |
-| A concept clicks | `Ticket Notes/<concept>.md`, five lines: problem it solves here, how it works, verify command, mistake made, Cisco equivalent | Claude drafts, I correct |
+| A concept clicks | `Ticket Notes/<concept>.md` (private, not in Git), five lines: problem it solves here, how it works, verify command, mistake made, Cisco equivalent | Claude drafts, I correct |
+| A note deserves to be public (only when I ask) | rewritten for a reader into `docs/concepts/<concept>.md` | Claude drafts, I edit |
 | A release is finished | `docs/releases/Rn.md` (becomes report chapters and README) | Claude drafts, I edit |
 | The session ends ("wrap up") | `session-log.md` entry + proposed Status edits | Claude |
 
@@ -115,10 +117,11 @@ Each kind of fact has exactly one home. Update it the moment the event happens, 
 - `CLAUDE.md`: this file. `session-log.md`: session history. `README.md`: public front page on GitHub.
 - Remote: https://github.com/adillekhbioui-collab/ATLAS-Telecom (`origin`). `_archive/` never goes there.
 - `docs/`: plan, decisions, verification, visuals; later `network.md` (R1) and `releases/`.
-- `Ticket Notes/`: my notes (Obsidian), including concept notes.
+- `Ticket Notes/`: my personal notes (Obsidian), including concept notes. Ignored by Git.
+- `docs/concepts/`: public versions of notes I chose to publish.
 - `proposals/`: the current brief (v3).
 - `_archive/`: history, excluded from Git (rule above).
 - `lab/` and `evidence/`: created in R0 (topology, router configs; captures and saved outputs).
-- `.gitignore`: keeps `_archive/`, `.obsidian/` and Windows system files out of Git.
+- `.gitignore`: keeps `_archive/`, `.obsidian/`, `Ticket Notes/` and Windows system files out of Git.
 
 At the end of each session, propose edits to Status, Decisions and Open questions, and wait for my OK.
