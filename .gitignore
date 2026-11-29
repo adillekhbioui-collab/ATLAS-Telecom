@@ -18,3 +18,4 @@ clab-*/
 
 # Step guides (LaTeX sources and PDFs): kept locally, not in Git, to save repository space.
 docs/guides/
+docs/visuals/
