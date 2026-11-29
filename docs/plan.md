@@ -15,8 +15,9 @@ Updated when a step starts or finishes (planned / in progress / done).
 | ------- | ---- | ------ | ---- |
 | R0 | 0.1 Git repository, first commit, GitHub | done | 2026-11-26 |
 | R0 | 0.2 Ubuntu VM, SSH, VS Code | done | 2026-11-26 |
-| R0 | 0.3 Docker, Containerlab, MPLS kernel support, two-node lab | in progress | |
-| R0 | 0.4 to 0.6 | planned | |
+| R0 | 0.3 Docker, Containerlab, MPLS kernel support, two-node lab | done | 2026-11-29 |
+| R0 | 0.4 Mini-lab: edge, core, edge (OSPF + LDP) | in progress | |
+| R0 | 0.5 to 0.6 | planned | |
 | R1 to R5 | all | planned | |
 
 ## 1. How every build session runs
