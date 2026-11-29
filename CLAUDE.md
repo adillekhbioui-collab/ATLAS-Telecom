@@ -25,12 +25,13 @@ The course material lives in a separate folder, `C:\Users\Adill\Documents\Ci_RST
 - Hardware: laptop (Windows 10, Ryzen 7 4700U, 16 GB RAM) and a high-end second machine (specs to record). only my laptop can run GNS3/VMs/Docker and heavy softwares; size labs to the machine that hosts them. if adding the desktop to the project doesnt give a huge additive value, then there is no need to include it. i also have an arduino R3 and some basic electronics compenents, I also got two home routers provided by my ISP (not sure if they would be useful)
 - Laptop memory: 4.1 GB is hardware-reserved, so about 11.9 GB is usable. Checked 2026-11-22: at least 7–8 GB can be freed for the lab VM.
 
-## Status (2026-11-26)
+## Status (2026-11-29)
 - Direction chosen: Atlas Telecom MPLS operator backbone. Brief: `proposals/atlas-telecom-brief-v3.html`. Plan: `docs/plan.md`. Decisions: `docs/decisions.md`.
-- R0 steps 0.1 and 0.2 done. Repo: https://github.com/adillekhbioui-collab/ATLAS-Telecom (remote `origin`).
+- R0 steps 0.1 to 0.3 done. Repo: https://github.com/adillekhbioui-collab/ATLAS-Telecom (remote `origin`).
 - Lab VM `atlas-lab`: Ubuntu Server 24.04.5, 7 GB RAM, 4 vCPU, 40 GB disk, VMware NAT, IP 192.168.202.131 (DHCP). Reached by `ssh atlas-lab` (key) and VS Code Remote-SSH.
+- Lab platform ready on `atlas-lab`: Docker, Containerlab, FRR image, MPLS modules loaded at boot (versions in `docs/verification.md`).
 - Two clones: Windows = docs (Claude reads this one); VM `~/ATLAS-Telecom` = `lab/`. Pull before working, push after.
-- Next: R0, step 0.3 (Docker, Containerlab, MPLS kernel modules, two-node lab).
+- Next: R0, step 0.4 (mini-lab: edge, core, edge with OSPF and LDP).
 
 ## Decisions
 <!-- One line each: date, decision, reason. Full records (reasons, alternatives) go in docs/decisions.md. -->
@@ -50,9 +51,13 @@ The course material lives in a separate folder, `C:\Users\Adill\Documents\Ci_RST
 - 2026-11-26: two Git clones synced through GitHub (Windows for docs, VM for the lab); the VM uses a repository deploy key.
 - 2026-11-26: Git and tooling get direct commands; guided learning is for networking. Explanations use scenarios and visuals.
 - 2026-11-26: `Ticket Notes/` stays out of Git; notes worth publishing are rewritten into `docs/concepts/` on request.
+- 2026-11-26: lab platform installed with Containerlab's quick-setup script; Docker version pinned by the script, sshd tweak skipped.
+- 2026-11-29: lab routers use the pinned image `quay.io/frrouting/frr:10.7.1`, never `latest`.
+- 2026-11-29: every step opens with a step card (`docs/plan.md` section 1); every sub-step with a one-line header.
 
 ## Open questions
 - R3 as 5G backhaul (decide after R2); Ansible (decide after R3).
+- Keep the management network out of the backbone's forwarding (it leaked data-plane traffic in 0.3): management VRF or no default route via eth0; decide in R1.
 - When to start internship outreach.
 
 ## Rule: `_archive/`
@@ -62,7 +67,7 @@ History, kept out of Git: the earlier assistant's project suggestions (`_archive
 
 ## How to work with me
 - On the project: be my partner, technical mentor and critical design reviewer. I must understand and own the design, the build and the troubleshooting.
-- Build sessions use guided learning as described in section 1 of `docs/plan.md`: flexible, not strict. Learning depth wins over the schedule.
+- Build sessions follow section 1 of `docs/plan.md`: every step opens with a step card (scenario, what we build and learn, done-when, time) and every sub-step with a one-line header; then flexible guided learning. Learning depth wins over the schedule.
 - Keep me active: ask me to predict a result before showing it, give me configuration and troubleshooting tasks, and check that I can explain what we built.
 - Before adding a technology, state briefly: the problem it solves here, what I'd learn and its career value, how we'd verify it, and its cost in hours. Then say adopt, test briefly, defer or skip.
 - If new evidence supports a better earlier choice, say so.

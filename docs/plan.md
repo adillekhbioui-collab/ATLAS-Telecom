@@ -26,13 +26,23 @@ You asked for guided learning, not command-copying. Each step in this plan follo
 
 | Stage            | What happens                                                                                   | Who leads |
 | ---------------- | ---------------------------------------------------------------------------------------------- | --------- |
-| 1. Ticket        | The step starts as a realistic request: a customer order, a NOC incident, a manager's question | Claude    |
+| 1. Step card     | The step opens with its card (below); each sub-step opens with one line: what, why, minutes    | Claude    |
 | 2. Concept       | Only the theory this ticket needs, with a diagram, 10–15 minutes                               | Claude    |
 | 3. Predict       | Before anything is typed, you say what you expect to see and why                               | You       |
 | 4. Build         | You type. Claude gives the goal and hints, not a finished configuration                        | You       |
 | 5. Verify        | You pick the check that proves it, run it, and save the evidence                               | You       |
 | 6. Break and fix | Claude breaks something or asks you to. You diagnose bottom-up: reachability, labels, services | You       |
 | 7. Explain back  | One interview-style question, answered in your own words, goes into your notes                 | You       |
+
+**Step card**, posted before the first command of a step:
+
+- **Scenario:** the ticket in one or two lines: who asks, and why it matters to Atlas Telecom.
+- **We build:** two or three bullets.
+- **You learn:** the concepts, each with its Cisco equivalent.
+- **Done when:** the exact check and the command that proves it.
+- **Time:** the estimate, and a safe place to stop if the session runs short.
+- **Start state:** what must already be true (clones pulled, MPLS modules loaded, no old lab running).
+- **Interview line:** the sentence you can defend once the step is done.
 
 **The loop is a default, not a script.** Learning comes before the schedule. Stages can be skipped, merged or reordered when that serves understanding: a concept you already know gets a two-minute check instead of a lesson; a topic that turns out deeper than planned gets an extra session; you can ask to go straight to building, or to stop and explore a side question. Hours and dates in this plan are rough guides, not targets to protect.
 
@@ -98,7 +108,7 @@ R4 needs only R2, so it can run before or without R3.
 | 0.1  | Turn the project folder into a Git repository: check what `.gitignore` excludes, make the first commit, optionally create a private GitHub repository | First commit exists and `_archive/` is not in it                   | 0.5   |
 | 0.2  | Build the Ubuntu VM in VMware; reach it from Windows by SSH and from VS Code                                                                          | You edit a file in the VM from VS Code                             | 1.5   |
 | 0.3  | Install Docker and Containerlab; switch on the kernel's MPLS support; start a two-node test lab                                                       | Two containers ping each other                                     | 1     |
-| 0.4  | Mini-lab: edge, core, edge. Routing and label distribution between them                                                                               | The edges have a label session through the core                    | 1.5   |
+| 0.4  | Mini-lab: edge, core, edge. Routing and label distribution between them                                                                               | Both edge–core LDP sessions are up, and a capture on an edge–core link shows edge-to-edge loopback pings carrying a label | 1.5   |
 | 0.5  | Add one VPN with a host on each side                                                                                                                  | Host reaches host; a capture on the core link shows two labels     | 1     |
 | 0.6  | Measure memory and VM responsiveness; check the reverse-path filter question and the traffic-control tool; write the R0 result                        | `verification.md` has the R0 entries and a go or fallback decision | 0.5   |
 

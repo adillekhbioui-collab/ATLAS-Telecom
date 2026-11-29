@@ -101,6 +101,25 @@ Full records: date, choice, reason, alternatives rejected. `CLAUDE.md` keeps the
 - **Reason:** the notes are personal; publishing them as they are is not appropriate, but some will deserve a public version.
 - **Rejected:** ignore rules with per-file exceptions (easy to leak a note by mistake); a separate private notes repository (more setup than needed).
 
+## 2026-11-26: Lab platform install route
+- **Whose:** Claude default.
+- **Choice:** Containerlab's quick-setup script, run with `SETUP_SSHD=false`: Docker pinned by the script (27.5.1 on Ubuntu 24.04), Containerlab from its apt repository, Adil in the `docker` and `clab_admins` groups.
+- **Reason:** one command, and the Docker version Containerlab's maintainers pin for this Ubuntu release.
+- **Rejected:** Docker's own repository (newest Docker, not the pinned one) plus a Containerlab `.deb`: more control, more steps.
+- **Costs accepted:** the Containerlab apt source is unsigned (`trusted=yes`); `docker` and `clab_admins` membership is root-equivalent, acceptable on a single-user lab VM.
+
+## 2026-11-29: Pinned router image
+- **Whose:** Claude default.
+- **Choice:** lab routers run `quay.io/frrouting/frr:10.7.1`; an upgrade is a deliberate tag change in the topology files.
+- **Reason:** R5.3 rebuilds the lab from the repository alone, so the image must not change underneath it.
+- **Rejected:** `latest`.
+
+## 2026-11-29: Step cards
+- **Whose:** Adil; card format proposed by Claude and accepted without its Evidence field.
+- **Choice:** every step opens with a step card (`docs/plan.md` section 1: scenario, what we build, what you learn, done-when check, time, start state, interview line); every sub-step opens with a one-line header.
+- **Reason:** know the scenario, the work, what will be learned and the time before typing anything.
+- **Rejected:** an Evidence field on every card (adds complexity; evidence stays at three to five items per release, as section 1 says).
+
 ## Open
 - R3 as 5G mobile backhaul: confirm at Gate 2.
 - Ansible: decide at Gate 3.

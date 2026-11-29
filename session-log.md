@@ -99,3 +99,28 @@
 **Where we stopped:** 0.2 done; nothing installed in the VM beyond updates and Git.
 
 **Next step:** R0 step 0.3: install Docker and Containerlab in the VM, load the MPLS kernel modules, start a two-node test lab; add Containerlab's lab working folder to `.gitignore` first.
+
+## [project] 2026-11-26 → 2026-11-29 — R0 step 0.3 built
+
+**Goal:** R0 step 0.3 (Docker, Containerlab, MPLS kernel support, two-node test lab); 0.4 if time allowed (it did not).
+
+**Done**
+- `.gitignore`: `clab-*/` (Containerlab lab folders) added before the first lab.
+- Containerlab quick-setup script, run with `SETUP_SSHD=false`: Docker 27.5.1 (pinned by the script; `docker-ce-rootless-extras` came in unpinned at 29.10.1, unused), Containerlab 0.83.0, make, gh CLI. Adil is in `docker` and `clab_admins` (sudo-less). The script also added an unsigned (`trusted=yes`) Containerlab apt source and keeps `SSH_AUTH_SOCK` through sudo.
+- MPLS: `mpls_router` and `mpls_iptunnel` ship with kernel 6.8.0-151-generic; `/etc/modules-load.d/mpls.conf` loads them at boot (checked after a reboot).
+- Two-node lab `lab/r0/two-node.clab.yml` (two FRR 10.7.1 containers, r1:eth1–r2:eth1, 192.0.2.0/24): ping over eth1 0% loss. Each node also has eth0 on the management network (172.20.20.0/24, default route via 172.20.20.1).
+- Predictions: MPLS settings per namespace predicted correctly (0 in r1; 100000 set in r1 left r2 and the VM at 0; `conf.eth1.input` 0). Missed at first: "r1 pings r2" also passes over the management network. With eth1 down, 192.0.2.2 leaked out through the default route via eth0.
+- 0.2 VS Code file-edit check closed. Lab committed from the VM (`7397f01`) and destroyed with `--cleanup`; Adil ran all of step E (the `check-ignore` output was not kept).
+- A parallel session wrote the concept notes `network-namespaces-mpls.md` and `data-vs-management-path.md` (with visuals), set Progress (0.3 done, 0.4 in progress) and committed `a16109e`.
+
+**Plan:** 0.4 done-when reworded to a testable check (both edge–core LDP sessions up; a capture on an edge–core link shows edge-to-edge loopback pings carrying a label), because "label session through the core" was ambiguous. Wording only, no scope change.
+
+**Decisions (OK'd by Adil at wrap-up):** install route (Containerlab quick setup, pinned Docker); FRR image pinned to 10.7.1; every step opens with a step card (Adil asked for it; format proposed by Claude, Evidence field dropped at Adil's request). Recorded in `docs/decisions.md` and `CLAUDE.md`.
+
+**Files changed:** `.gitignore`, `docs/plan.md` (Progress, 0.4 done-when, section 1 step card), `docs/verification.md` (0.2 VS Code line, seven 0.3 lines), `docs/decisions.md` (three records), `CLAUDE.md` (Status, Decisions, Open questions, step-card pointer), `lab/r0/two-node.clab.yml`, `session-log.md`; `Ticket Notes/` (local only).
+
+**Open:** the management network is a leak path for data-plane traffic (decide in R1); the namespaces note says IOS has a fixed label table size, which is wrong: `mpls label range` sets it (Adil to correct).
+
+**Where we stopped:** 0.3 done; no lab running.
+
+**Next step:** R0 step 0.4 in a fresh session, opening with a step card. Start state: `git pull` in both clones, `lsmod | grep mpls` shows both modules, `containerlab inspect --all` shows no lab.
