@@ -15,3 +15,6 @@ Ticket Notes/
 # Containerlab lab folders (clab-<lab-name>/), created next to the topology file at deploy.
 # Generated per-lab state: node data, inventories, certificates. Never committed.
 clab-*/
+
+# Step guides (LaTeX sources and PDFs): kept locally, not in Git, to save repository space.
+docs/guides/
