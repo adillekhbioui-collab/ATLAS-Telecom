@@ -46,7 +46,7 @@ The course material lives in a separate folder, `C:\Users\Adill\Documents\Ci_RST
 - 2026-11-16: internships will be sought by direct outreach, not formal applications.
 - 2026-11-22: the laptop can give the lab VM at least 7–8 GB; the lab stays on this laptop.
 - 2026-11-22: the project moved out of `NET/` into this folder, with its own CLAUDE.md, session log and claude.ai Project ("Networking", now project-only). The course gets a new claude.ai Project. Replaces the 2026-11-11 decision that one Claude project at `NET/` covers both.
-- 2026-11-26: files are kept current by the process in "Keeping files current" below. No per-step reports: they cost too much time.
+- 2026-11-26: files are kept current by the process in "Keeping files current" below.
 - 2026-11-26: new VM `atlas-lab`, Ubuntu Server 24.04.5 without GUI; the Asterisk VM stays untouched for the Secure VoIP PFM oral.
 - 2026-11-26: two Git clones synced through GitHub (Windows for docs, VM for the lab); the VM uses a repository deploy key.
 - 2026-11-26: Git and tooling get direct commands; guided learning is for networking. Explanations use scenarios and visuals.
@@ -54,6 +54,7 @@ The course material lives in a separate folder, `C:\Users\Adill\Documents\Ci_RST
 - 2026-11-26: lab platform installed with Containerlab's quick-setup script; Docker version pinned by the script, sshd tweak skipped.
 - 2026-11-29: lab routers use the pinned image `quay.io/frrouting/frr:10.7.1`, never `latest`.
 - 2026-11-29: every step opens with a step card (`docs/plan.md` section 1); every sub-step with a one-line header.
+- 2026-11-29: steps with new concepts open with a PDF step guide (`docs/guides/`, `docs/plan.md` section 1); interactive HTML visuals are made on demand, no fixed number. Replaces "no per-step reports" (2026-11-26).
 
 ## Open questions
 - R3 as 5G backhaul (decide after R2); Ansible (decide after R3).
@@ -68,6 +69,8 @@ History, kept out of Git: the earlier assistant's project suggestions (`_archive
 ## How to work with me
 - On the project: be my partner, technical mentor and critical design reviewer. I must understand and own the design, the build and the troubleshooting.
 - Build sessions follow section 1 of `docs/plan.md`: every step opens with a step card (scenario, what we build and learn, done-when, time) and every sub-step with a one-line header; then flexible guided learning. Learning depth wins over the schedule.
+- Explain new concepts with the step guide (`docs/plan.md` section 1): figures that show the mechanism, not prose. When I'm stuck, or when it clearly beats the PDF, build an interactive HTML visual in `docs/visuals/`.
+- LaTeX step guides: Claude compiles them, reads the log, and looks at the figure pages once. Everything else keeps my usual LaTeX rule (no build unless I ask).
 - Keep me active: ask me to predict a result before showing it, give me configuration and troubleshooting tasks, and check that I can explain what we built.
 - Before adding a technology, state briefly: the problem it solves here, what I'd learn and its career value, how we'd verify it, and its cost in hours. Then say adopt, test briefly, defer or skip.
 - If new evidence supports a better earlier choice, say so.
@@ -86,7 +89,8 @@ History, kept out of Git: the earlier assistant's project suggestions (`_archive
 - `docs/plan.md`: releases, steps, gates, risks and early experiments. Milestones are self-checks, not deadlines.
 - `docs/decisions.md`: date, choice, reason, alternatives rejected.
 - `docs/verification.md`: one line per test (test, expected, observed); an evidence file only for the items the report needs.
-- `docs/visuals/`: self-contained HTML for interactive explanations. Simple diagrams go in Mermaid inside the markdown.
+- `docs/guides/`: step guides, LaTeX source and PDF, plus the shared preamble and template.
+- `docs/visuals/`: self-contained HTML for interactive explanations, made on demand (plan section 1). Simple diagrams go in Mermaid inside the markdown.
 - `session-log.md` (folder root): one entry per session.
 - Status labels: **planned**, **configured**, **verified**. During sessions my word is enough: if I say a check passed, it passed. Saved evidence (copied terminal text or a capture file, not screenshots) only for the 3–5 items per release that the report or portfolio will show.
 - Plan portfolio evidence alongside the build: topology, reproducible configs/scripts, connectivity and security tests, failure-and-recovery demos, short tradeoff notes. Help me state what I personally did and can defend in an interview.
@@ -102,6 +106,8 @@ Each kind of fact has exactly one home. Update it the moment the event happens, 
 | A router is configured | `lab/` (topology, configs) + a Git commit | Claude |
 | A check passes or fails | one line in `docs/verification.md` | Claude |
 | A step starts or finishes | the Progress table in `docs/plan.md` (planned / in progress / done) | Claude |
+| A step with new concepts starts | `docs/guides/R<n>-<step>-<topic>.tex` + `.pdf`, written before the step with the `atlas-step-guide` skill | Claude |
+| An interactive visual is made (on demand) | `docs/visuals/<mechanism>.html`, linked from the step guide | Claude |
 | The plan changes (scope, order, hours) | `docs/plan.md` + one sentence in the session log saying why | Claude, after my OK |
 | A concept clicks | `Ticket Notes/<concept>.md` (private, not in Git), five lines: problem it solves here, how it works, verify command, mistake made, Cisco equivalent | Claude drafts, I correct |
 | A note deserves to be public (only when I ask) | rewritten for a reader into `docs/concepts/<concept>.md` | Claude drafts, I edit |
@@ -121,7 +127,7 @@ Each kind of fact has exactly one home. Update it the moment the event happens, 
 ## File map
 - `CLAUDE.md`: this file. `session-log.md`: session history. `README.md`: public front page on GitHub.
 - Remote: https://github.com/adillekhbioui-collab/ATLAS-Telecom (`origin`). `_archive/` never goes there.
-- `docs/`: plan, decisions, verification, visuals; later `network.md` (R1) and `releases/`.
+- `docs/`: plan, decisions, verification, guides (PDF step guides), visuals (interactive HTML); later `network.md` (R1) and `releases/`.
 - `Ticket Notes/`: my personal notes (Obsidian), including concept notes. Ignored by Git.
 - `docs/concepts/`: public versions of notes I chose to publish.
 - `proposals/`: the current brief (v3).

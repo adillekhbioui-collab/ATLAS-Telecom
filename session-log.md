@@ -124,3 +124,27 @@
 **Where we stopped:** 0.3 done; no lab running.
 
 **Next step:** R0 step 0.4 in a fresh session, opening with a step card. Start state: `git pull` in both clones, `lsmod | grep mpls` shows both modules, `containerlab inspect --all` shows no lab.
+
+## [project] 2026-11-26 → 2026-11-29 — Step guides replace "no per-step reports"
+
+**Goal:** fix thin explanations of new steps; settle how a step's concepts are explained before building.
+
+**Done**
+- Diagnosis: chat explanations came with one diagram and the rest prose. The plan's Concept stage asked for exactly "a diagram", and new sessions had no explanation spec to follow.
+- Plan change, at Adil's request (the rule was hurting understanding of new concepts): removed the 2026-11-26 rule "no per-step reports: they cost too much time; prioritise building" from `CLAUDE.md`, `docs/decisions.md`, `docs/plan.md` (Concept stage text; R0 "theory is deliberately light") and project memory. Earlier log entries keep it as history.
+- `docs/plan.md` section 1: new Concept stage text, "Step guide" outline, "Interactive visuals" rule; R0 goal and session-length line updated. Section 12: `docs/guides/` and `docs/visuals/` added; list order fixed (a line from the 11-26 edit had landed mid-list); `.gitignore` and `Ticket Notes/` descriptions brought up to date.
+- `CLAUDE.md`: Decisions line; two "How to work with me" bullets (guides and visuals; Claude compiles guides); two "Keeping files current" rows; Project files and File map.
+- `docs/decisions.md`: 11-26 record trimmed to "Keeping files current"; new record "Step guides and on-demand interactive visuals".
+- `docs/visuals/vpn-packet-walk.html`: first interactive visual, saved from the chat demo (VPN packet PE1 → P1 → PE2; PHP on, or off as explicit null). Label values are examples; step 0.5 replaces them with real ones.
+- Skill `atlas-step-guide` proposed as a card (Adil saves it).
+- Also discussed, no decision: why a VM rather than WSL2 (kernel MPLS modules); FRR vs Cisco syntax and ways to get Cisco practice (IOS column in docs; a 5-node Cisco twin in CML Free after R2; Arista cEOS); a prompt for the Gemini notebook.
+
+**Decisions (Adil):** PDF step guides are the default for steps with new concepts; interactive HTML visuals on demand (when he is stuck, or when Claude judges they clearly beat the PDF), no fixed number. Claude's defaults accepted with "go": tooling steps keep only the chat step card; Claude compiles the guides and checks only the figure pages, once; 5–8 pages; `docs/guides/` in Git.
+
+**Files changed:** `CLAUDE.md`, `docs/plan.md`, `docs/decisions.md`, `docs/visuals/vpn-packet-walk.html`, `session-log.md`; project memory. Should have changed but didn't: none. The guide preamble and template are created by the 0.4 pilot, by design.
+
+**Open:** whether the skill works from a cold session; real usage cost of a guide; Cisco hands-on practice (proposed for Open questions, waiting for OK).
+
+**Where we stopped:** setup done; step 0.4 not built yet.
+
+**Next step:** fresh session: R0 step 0.4 as the step-guide pilot (`git pull` in both clones first). At its end, judge the format (figures, length, what was missing) and patch the plan spec and the skill.

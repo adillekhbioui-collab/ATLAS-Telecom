@@ -27,7 +27,7 @@ You asked for guided learning, not command-copying. Each step in this plan follo
 | Stage            | What happens                                                                                   | Who leads |
 | ---------------- | ---------------------------------------------------------------------------------------------- | --------- |
 | 1. Step card     | The step opens with its card (below); each sub-step opens with one line: what, why, minutes    | Claude    |
-| 2. Concept       | Only the theory this ticket needs, with a diagram, 10–15 minutes                               | Claude    |
+| 2. Concept       | New concepts: the step guide (PDF, below), read before building. Otherwise a short explanation in chat with at least one diagram | Claude    |
 | 3. Predict       | Before anything is typed, you say what you expect to see and why                               | You       |
 | 4. Build         | You type. Claude gives the goal and hints, not a finished configuration                        | You       |
 | 5. Verify        | You pick the check that proves it, run it, and save the evidence                               | You       |
@@ -44,6 +44,20 @@ You asked for guided learning, not command-copying. Each step in this plan follo
 - **Start state:** what must already be true (clones pulled, MPLS modules loaded, no old lab running).
 - **Interview line:** the sentence you can defend once the step is done.
 
+**Step guide**, for steps that introduce new networking concepts (tooling steps get only the step card, in chat). Claude writes it before the step with the `atlas-step-guide` skill: LaTeX compiled to PDF in `docs/guides/`, about 5–8 pages, 20–30 minutes of reading. Questions while reading go to chat.
+
+1. **Step card**, as page 1.
+2. **Where we are:** the topology, with this step's part highlighted.
+3. **Each concept** (three at most): the problem it solves here, a figure of the mechanism, a table of what each router holds, FRR and Cisco IOS configuration side by side, two or three predict questions.
+4. **Build and verify:** the goal of each sub-step, the check, and the output to expect (marked as expected, not real).
+5. **Break and fix:** one fault, its symptom, where to look.
+6. **Explain back:** two interview-style questions.
+7. **Sources:** the book chapter and the RFC. Answers to all questions go in an appendix, not under the questions.
+
+Figures explain, they don't decorate: at least one figure per mechanism, each caption states what the figure shows, no repeated full-topology pictures. Addresses and configurations come from `docs/network.md` and `lab/`, never copied into the guide. After the step, a guide is corrected only where the lab contradicted it.
+
+**Interactive visuals** (self-contained HTML in `docs/visuals/`, opened in a browser) are made on demand, with no fixed number: when you are stuck after reading the guide, or when Claude judges that a mechanism is clearly better shown interactively because it has several states or conditions to switch (a link failure, PHP on or off, timers) or changes over time. One mechanism per visual, linked from the guide, extended later rather than rebuilt.
+
 **The loop is a default, not a script.** Learning comes before the schedule. Stages can be skipped, merged or reordered when that serves understanding: a concept you already know gets a two-minute check instead of a lesson; a topic that turns out deeper than planned gets an extra session; you can ask to go straight to building, or to stop and explore a side question. Hours and dates in this plan are rough guides, not targets to protect.
 
 Rules that keep it honest:
@@ -55,7 +69,7 @@ Rules that keep it honest:
 - **One reading per step,** named in the tables below, read before the session.
 - **Each session ends** with a session-log entry and the exact next step.
 
-Sessions are about 2 to 3 hours. The step hours below include concept, build, break-and-fix and notes.
+Sessions are about 2 to 3 hours. The step hours below include concept, build, break-and-fix and notes; a step guide adds about 20–40 minutes of reading to a concept step.
 
 ## 2. Calendar
 
@@ -99,7 +113,7 @@ R4 needs only R2, so it can run before or without R3.
 
 ## 4. R0: setup check (6 h)
 
-**Goal:** prove the platform works on this laptop before investing in it. Theory is deliberately light here: you see labels working first, and R1 explains them.
+**Goal:** prove the platform works on this laptop before investing in it. Steps 0.4 and 0.5 introduce the first networking concepts (labels, LDP, VPNs), so each opens with a step guide; R1 goes deeper.
 
 **Ticket:** "Before we order hardware for the new backbone, show me the design works in a lab."
 
@@ -261,9 +275,9 @@ Already in place:
 
 - `CLAUDE.md`: project rules, status, decisions.
 - `session-log.md`: one entry per session, at the folder root.
-- `.gitignore`: keeps `_archive/`, `.obsidian/` and Windows system files out of Git.
+- `.gitignore`: keeps `_archive/`, `.obsidian/`, `Ticket Notes/`, Containerlab lab folders and Windows system files out of Git.
 - `README.md`: public front page on GitHub.
-- `Ticket Notes/`: Adil's notes, including five-line concept notes.
+- `Ticket Notes/`: Adil's personal notes, including five-line concept notes. Ignored by Git.
 - `docs/plan.md`: this file.
 - `docs/decisions.md`: date, choice, reason, alternatives rejected. Seeded from the brief's decision record.
 - `docs/verification.md`: one line per test (test, expected, observed); an evidence file only for the items the report needs.
@@ -272,10 +286,11 @@ Already in place:
 
 Created during the build:
 
-- `docs/visuals/`: explanatory diagrams.
+- `docs/guides/`: step guides (LaTeX source and PDF), with the shared preamble and template (from R0 step 0.4).
+- `docs/visuals/`: interactive HTML visuals, made on demand (section 1).
 - `docs/network.md`: live reference of addresses, AS numbers, VRFs, RDs/RTs and links (R1 step 1.1).
 - `docs/releases/Rn.md`: one write-up per finished release (feeds the report and README).
-
-Which file gets updated when: see "Keeping files current" in `CLAUDE.md`.
 - `lab/`: the topology file and router configurations (R0).
 - `evidence/`: captures and saved outputs for the report (R0).
+
+Which file gets updated when: see "Keeping files current" in `CLAUDE.md`.

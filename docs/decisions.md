@@ -73,10 +73,10 @@ Full records: date, choice, reason, alternatives rejected. `CLAUDE.md` keeps the
 - **Reason:** working on the project from inside the course folder was confusing.
 - **Replaces:** the 2026-11-11 decision that one Claude project at `NET/` covers both.
 
-## 2026-11-26: Keeping files current; build over per-step study
+## 2026-11-26: Keeping files current
 - **Whose:** Adil.
-- **Choice:** each kind of fact has one home, updated when it happens and committed (table in `CLAUDE.md`, "Keeping files current"). Concept notes go in `Ticket Notes/`. No per-step reports.
-- **Reason:** per-step walkthrough study cost too much time; files must stay current without extra sessions of bookkeeping.
+- **Choice:** each kind of fact has one home, updated when it happens and committed (table in `CLAUDE.md`, "Keeping files current"). Concept notes go in `Ticket Notes/`.
+- **Reason:** files must stay current without extra sessions of bookkeeping.
 
 ## 2026-11-26: Lab VM is a new Ubuntu Server 24.04.5 VM
 - **Whose:** Adil.
@@ -119,6 +119,13 @@ Full records: date, choice, reason, alternatives rejected. `CLAUDE.md` keeps the
 - **Choice:** every step opens with a step card (`docs/plan.md` section 1: scenario, what we build, what you learn, done-when check, time, start state, interview line); every sub-step opens with a one-line header.
 - **Reason:** know the scenario, the work, what will be learned and the time before typing anything.
 - **Rejected:** an Evidence field on every card (adds complexity; evidence stays at three to five items per release, as section 1 says).
+
+## 2026-11-29: Step guides and on-demand interactive visuals
+- **Whose:** Adil (PDF step guides as the default; interactive HTML visuals on demand, no fixed number). Guide outline, length, location, Claude compiling the guides, and the `atlas-step-guide` skill: Claude defaults, accepted.
+- **Choice:** each step with new concepts opens with a step guide Claude writes before the step: LaTeX compiled to PDF in `docs/guides/`, 5–8 pages, outline in `plan.md` section 1. Tooling steps keep only the step card in chat. Claude compiles the guides and looks at the figure pages once. Interactive HTML visuals go in `docs/visuals/`, made when Adil is stuck or when a mechanism with several states, or one that changes over time, is clearly better shown interactively.
+- **Reason:** chat explanations came out thin, one diagram and the rest prose, partly because the plan's Concept stage asked for "a diagram"; a guide can be checked for completeness and reread. HTML only where interaction clearly helps, to keep usage down.
+- **Rejected:** chat-only explanations (thin); HTML for everything (more usage, harder to print and annotate); a fixed number of HTML visuals (depends on need).
+- **Replaces:** the "no per-step reports" part of the 2026-11-26 record ("Keeping files current").
 
 ## Open
 - R3 as 5G mobile backhaul: confirm at Gate 2.
