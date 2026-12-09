@@ -127,6 +127,13 @@ Full records: date, choice, reason, alternatives rejected. `CLAUDE.md` keeps the
 - **Rejected:** chat-only explanations (thin); HTML for everything (more usage, harder to print and annotate); a fixed number of HTML visuals (depends on need).
 - **Replaces:** the "no per-step reports" part of the 2026-11-26 record ("Keeping files current").
 
+## 2026-12-05: Step guides and visuals stay out of Git
+- **Whose:** Adil.
+- **Choice:** `docs/guides/` and `docs/visuals/` are git-ignored and live only in the Windows folder. A piece wanted for the report or README is rewritten into `docs/concepts/`.
+- **Reason:** they are learning aids written by Claude, not project work; keeping them out of the public repository keeps clear what Adil built and can defend. Compiled PDFs would also add a full binary copy to the history at every rebuild.
+- **Rejected:** tracking everything (Claude-made content in the portfolio, PDF history bloat); tracking only the `.tex` and `.html` sources (small, but the same authorship problem).
+- **Changes:** the Git status in the 2026-11-29 record; the folders stay where they are.
+
 ## Open
 - R3 as 5G mobile backhaul: confirm at Gate 2.
 - Ansible: decide at Gate 3.

@@ -55,6 +55,7 @@ The course material lives in a separate folder, `C:\Users\Adill\Documents\Ci_RST
 - 2026-11-29: lab routers use the pinned image `quay.io/frrouting/frr:10.7.1`, never `latest`.
 - 2026-11-29: every step opens with a step card (`docs/plan.md` section 1); every sub-step with a one-line header.
 - 2026-11-29: steps with new concepts open with a PDF step guide (`docs/guides/`, `docs/plan.md` section 1); interactive HTML visuals are made on demand, no fixed number. Replaces "no per-step reports" (2026-11-26).
+- 2026-12-05: step guides and interactive visuals stay local, out of Git (Claude-made learning aids, not project work); anything for the report is rewritten into `docs/concepts/`.
 
 ## Open questions
 - R3 as 5G backhaul (decide after R2); Ansible (decide after R3).
@@ -89,15 +90,15 @@ History, kept out of Git: the earlier assistant's project suggestions (`_archive
 - `docs/plan.md`: releases, steps, gates, risks and early experiments. Milestones are self-checks, not deadlines.
 - `docs/decisions.md`: date, choice, reason, alternatives rejected.
 - `docs/verification.md`: one line per test (test, expected, observed); an evidence file only for the items the report needs.
-- `docs/guides/`: step guides, LaTeX source and PDF, plus the shared preamble and template.
-- `docs/visuals/`: self-contained HTML for interactive explanations, made on demand (plan section 1). Simple diagrams go in Mermaid inside the markdown.
+- `docs/guides/`: step guides, LaTeX source and PDF, plus the shared preamble and template. Local only, ignored by Git.
+- `docs/visuals/`: self-contained HTML for interactive explanations, made on demand (plan section 1). Local only, ignored by Git. Simple diagrams go in Mermaid inside the markdown.
 - `session-log.md` (folder root): one entry per session.
 - Status labels: **planned**, **configured**, **verified**. During sessions my word is enough: if I say a check passed, it passed. Saved evidence (copied terminal text or a capture file, not screenshots) only for the 3–5 items per release that the report or portfolio will show.
 - Plan portfolio evidence alongside the build: topology, reproducible configs/scripts, connectivity and security tests, failure-and-recovery demos, short tradeoff notes. Help me state what I personally did and can defend in an interview.
 - Links: standard Markdown links `[text](path)`, never Obsidian `[[wiki-links]]`, because GitHub does not render them. If I make this folder an Obsidian vault, turn off "Use [[Wikilinks]]" in its settings; `.obsidian/` stays out of Git.
 
 ## Keeping files current
-Each kind of fact has exactly one home. Update it the moment the event happens, not later, and commit it to Git.
+Each kind of fact has exactly one home. Update it the moment the event happens, not later, and commit it to Git (except the local-only `docs/guides/` and `docs/visuals/`).
 
 | When this happens | It goes here | Who |
 |---|---|---|
@@ -133,6 +134,6 @@ Each kind of fact has exactly one home. Update it the moment the event happens, 
 - `proposals/`: the current brief (v3).
 - `_archive/`: history, excluded from Git (rule above).
 - `lab/` and `evidence/`: created in R0 (topology, router configs; captures and saved outputs).
-- `.gitignore`: keeps `_archive/`, `.obsidian/`, `Ticket Notes/` and Windows system files out of Git.
+- `.gitignore`: keeps `_archive/`, `.obsidian/`, `Ticket Notes/`, `docs/guides/`, `docs/visuals/`, `clab-*/` and Windows system files out of Git.
 
 At the end of each session, propose edits to Status, Decisions and Open questions, and wait for my OK.
