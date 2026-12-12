@@ -1,0 +1,24 @@
+p1# show mpls ldp binding
+AF   Destination          Nexthop         Local Label Remote Label  In Use
+ipv4 10.0.0.0/31          10.255.0.1      imp-null    imp-null          no
+ipv4 10.0.0.0/31          10.255.0.2      imp-null    16                no
+ipv4 10.0.0.2/31          10.255.0.1      imp-null    16                no
+ipv4 10.0.0.2/31          10.255.0.2      imp-null    imp-null          no
+ipv4 10.255.0.1/32        10.255.0.1      16          imp-null         yes
+ipv4 10.255.0.1/32        10.255.0.2      16          17                no
+ipv4 10.255.0.2/32        10.255.0.1      17          17                no
+ipv4 10.255.0.2/32        10.255.0.2      17          imp-null         yes
+ipv4 10.255.0.11/32       10.255.0.1      imp-null    18                no
+ipv4 10.255.0.11/32       10.255.0.2      imp-null    18                no
+ipv4 172.20.20.0/24       10.255.0.1      imp-null    imp-null          no
+ipv4 172.20.20.0/24       10.255.0.2      imp-null    imp-null          no
+ipv6 3fff:172:20:20::/64  0.0.0.0         imp-null    -                 no
+
+
+p1# show mpls table
+ Inbound Label  Type  Nexthop   Outbound Label  
+ -----------------------------------------------
+ 16             LDP   10.0.0.0  implicit-null   
+ 17             LDP   10.0.0.3  implicit-null   
+
+

@@ -1,0 +1,10 @@
+pe1$ ping -c 3 -I 10.255.0.1 10.255.0.2
+PING 10.255.0.2 (10.255.0.2) from 10.255.0.1: 56 data bytes
+64 bytes from 10.255.0.2: seq=0 ttl=63 time=0.300 ms
+64 bytes from 10.255.0.2: seq=1 ttl=63 time=0.159 ms
+64 bytes from 10.255.0.2: seq=2 ttl=63 time=0.193 ms
+
+--- 10.255.0.2 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 0.159/0.217/0.300 ms
+

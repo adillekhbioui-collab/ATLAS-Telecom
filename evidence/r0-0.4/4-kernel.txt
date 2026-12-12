@@ -1,0 +1,12 @@
+p1$ ip -M route
+16 via inet 10.0.0.0 dev eth1 proto 193 
+17 via inet 10.0.0.3 dev eth2 proto 193 
+
+pe1$ ip route
+default via 172.20.20.1 dev eth0 
+10.0.0.0/31 dev eth1 proto kernel scope link src 10.0.0.0 
+10.0.0.2/31 nhid 18 via 10.0.0.1 dev eth1 proto ospf metric 20 
+10.255.0.2 nhid 19  encap mpls  17 via 10.0.0.1 dev eth1 proto ospf metric 20 
+10.255.0.11 nhid 18 via 10.0.0.1 dev eth1 proto ospf metric 20 
+172.20.20.0/24 dev eth0 proto kernel scope link src 172.20.20.3 
+

@@ -1,0 +1,11 @@
+p1# show mpls ldp discovery
+AF   ID              Type     Source           Holdtime
+ipv4 10.255.0.1      Link     eth1                   15
+ipv4 10.255.0.2      Link     eth2                   15
+
+
+p1# show mpls ldp neighbor
+AF   ID              State       Remote Address  Uptime  
+ipv4 10.255.0.1      OPERATIONAL 10.255.0.1      00:36:51
+ipv4 10.255.0.2      OPERATIONAL 10.255.0.2      00:35:31
+
