@@ -153,6 +153,18 @@ Full records: date, choice, reason, alternatives rejected. `CLAUDE.md` keeps the
 - **Rejected:** keeping them tracked (backup and transparency, but public working notes); rewriting history to erase old copies (destructive, not wanted now).
 - **Costs accepted:** old commits still contain them; the Windows disk holds the only copy, so they need a backup outside Git.
 
+## 2026-12-12: Router configs live in the repository
+- **Whose:** Claude default, accepted by Adil.
+- **Choice:** each router's FRR config is a file in `lab/r0/configs/<node>.conf`, bind-mounted as `/etc/frr/frr.conf`; `vtysh.conf` and the `daemons` file are shared mounts. `lab/r0/save-configs.sh` runs `write memory` on every router and gives the files back to the user (FRR resets owner and mode on write).
+- **Reason:** `containerlab destroy` wipes anything kept only in a container; with the files in Git the lab rebuilds from the repository (checked 2026-12-12 after a power-off).
+- **Rejected:** typing configs live and exporting `show running-config` at the end (two copies that drift); Containerlab's `frr` kind (needs a different image tag; to test in R1.1).
+
+## 2026-12-12: Plan order until the checkpoint
+- **Whose:** Adil.
+- **Choice:** until 2026-12-18, follow the plan's order: 0.5 (one VPN), 0.6 (R0 result), then R1. A second customer with the same addresses only if time allows near the presentation.
+- **Reason:** understanding over coverage; the professor is told openly that the project is large and that time goes into understanding, not only implementing.
+- **Rejected:** pulling a second customer forward from R2 before 0.6 (Claude's suggestion, for demo value).
+
 ## Open
 - R3 as 5G mobile backhaul: confirm at Gate 2.
 - Ansible: decide at Gate 3.
