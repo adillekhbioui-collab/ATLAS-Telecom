@@ -134,6 +134,25 @@ Full records: date, choice, reason, alternatives rejected. `CLAUDE.md` keeps the
 - **Rejected:** tracking everything (Claude-made content in the portfolio, PDF history bloat); tracking only the `.tex` and `.html` sources (small, but the same authorship problem).
 - **Changes:** the Git status in the 2026-11-29 record; the folders stay where they are.
 
+## 2026-12-12: Checkpoint moves to 2026-12-18, with a presentation
+- **Whose:** the course's date, reported by Adil.
+- **Choice:** the checkpoint is Friday 2026-12-18. Adil presents what is done, with a short report (screenshots of real outputs) and a live demo. After it, no further report drafting or screenshots are required.
+- **Reason:** date set by the course. Adil considers report and screenshot work after the checkpoint a waste of time.
+- **Changes:** the Dec 21 date and "no presentation for now" (2026-11-12 record, CLAUDE.md); the plan's checkpoint row.
+- **Open:** whether the automated text evidence (`evidence/`, collect script) continues after the checkpoint.
+
+## 2026-12-12: The checkpoint report stays local
+- **Whose:** Adil.
+- **Choice:** the report, its screenshots and drafts live in `report/`, git-ignored. Real outputs and captures stay in `evidence/`, tracked.
+- **Reason:** the report is a course deliverable, not project work for the public repository.
+
+## 2026-12-12: CLAUDE.md and session-log.md leave Git
+- **Whose:** Adil, on Claude's recommendation.
+- **Choice:** stop tracking both files (`git rm --cached`) and ignore them; they stay in the Windows folder.
+- **Reason:** they are Claude's working instructions and the session history, not project work, and the repository is public. Same reasoning as the 2026-12-05 record.
+- **Rejected:** keeping them tracked (backup and transparency, but public working notes); rewriting history to erase old copies (destructive, not wanted now).
+- **Costs accepted:** old commits still contain them; the Windows disk holds the only copy, so they need a backup outside Git.
+
 ## Open
 - R3 as 5G mobile backhaul: confirm at Gate 2.
 - Ansible: decide at Gate 3.

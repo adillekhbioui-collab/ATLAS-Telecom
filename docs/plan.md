@@ -16,7 +16,7 @@ Updated when a step starts or finishes (planned / in progress / done).
 | R0 | 0.1 Git repository, first commit, GitHub | done | 2026-11-26 |
 | R0 | 0.2 Ubuntu VM, SSH, VS Code | done | 2026-11-26 |
 | R0 | 0.3 Docker, Containerlab, MPLS kernel support, two-node lab | done | 2026-11-29 |
-| R0 | 0.4 Mini-lab: edge, core, edge (OSPF + LDP) | in progress | |
+| R0 | 0.4 Mini-lab: edge, core, edge (OSPF + LDP) | done | 2026-12-12 |
 | R0 | 0.5 to 0.6 | planned | |
 | R1 to R5 | all | planned | |
 
@@ -81,7 +81,7 @@ Self-checks at 10 h/week from Nov 16, near zero hours in exam week (Dec 28–Jan
 | R1 Core                          | 20    | 26            | Nov 20–Dec 3 |
 | **Gate 1**                       |       |               | Dec 3        |
 | R2 Enterprise VPN, steps 2.1–2.6 | 21    | 47            | Dec 4–17     |
-| Checkpoint report and demo       | 5     | 52            | Dec 17–21    |
+| Checkpoint report and demo       | 5     | 52            | Dec 14–18    |
 | R2 remaining steps 2.7–2.9       | 7     | 59            | Dec 22–27    |
 | **Gate 2**                       |       |               | Dec 27       |
 | R3 Mobile backhaul               | 25    | 84            | Jan 4–16     |
@@ -173,7 +173,7 @@ A short written go/no-go in `decisions.md`:
 | 2.4 | Internet breakout at RED Casablanca: simulated Internet, NAT, an ACL, a default route sent into the VPN | Central breakout design; NAT and ACLs on a Linux router | RED Kénitra reaches the Internet host through Casablanca | 4 |
 | 2.5 | BLUE: OSPF between customer and provider | Redistribution between OSPF and BGP. **Predict the route type at the far site first** | BLUE Kénitra reaches BLUE Tangier | 4 |
 | 2.6 | Isolation proofs and the two-label capture; follow one packet end to end | What each label means | Same-customer passes, cross-customer fails, both saved | 3 |
-| | **Checkpoint report and demo (Dec 17–21)** | Writing up what is verified, and only that | Report and demo handed in | 5 |
+| | **Checkpoint report and demo (by Dec 18)** | Writing up what is verified, and only that | Report and demo handed in | 5 |
 | 2.7 | Core hardening: authenticated routing sessions; an ACL keeping customers out of the core | Management, control and data planes | A customer host cannot reach a core loopback | 3 |
 | 2.8 | Three injected faults (for example a route-target mismatch) | Debugging at the services layer | Each found, fixed, written up | 2 |
 | 2.9 | Verification entries and R2 write-up | | R2 is presentable on its own | 2 |
@@ -263,7 +263,7 @@ A short written go/no-go in `decisions.md`:
 ## 11. Risks
 
 - **Hours.** 116 h is a floor, not a promise. Gate 1 rescales the estimates from real data; later releases stretch rather than lose depth.
-- **Checkpoint.** Dec 21 falls in the middle of R2. The report shows what works, labelled honestly.
+- **Checkpoint.** Dec 18 (moved from Dec 21) falls in the middle of R2. The report shows what works, labelled honestly.
 - **R3 size.** The 5G release is the estimate most likely to be low. Gate 2 can drop or shrink it without touching R4 and R5.
 - **Guided learning costs time.** Predict, break-and-fix and explain-back are included in the step hours, but a wrong prediction that opens a real gap can add a session. That is accepted: understanding is the point.
 

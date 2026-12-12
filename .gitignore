@@ -19,3 +19,10 @@ clab-*/
 # Step guides and interactive visuals: Claude-made learning aids, kept locally, not in Git.
 docs/guides/
 docs/visuals/
+
+# Checkpoint report (screenshots, drafts, build files): kept locally, not in Git.
+report/
+
+# Claude's working files: project instructions and session history. Local only.
+/CLAUDE.md
+/session-log.md
