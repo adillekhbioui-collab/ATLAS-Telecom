@@ -16,6 +16,11 @@ topology:
       exec:
         - sysctl -w net.mpls.platform_labels=100000
         - sysctl -w net.mpls.conf.eth1.input=1
+        - sysctl -w net.ipv4.ip_forward=1
+        - ip link add RED type vrf table 100
+        - ip link set RED up
+        - ip link set eth2 master RED
+        - ip route add table 100 unreachable default metric 4278198272
     p1:
       binds:
         - configs/p1.conf:/etc/frr/frr.conf
@@ -29,6 +34,27 @@ topology:
       exec:
         - sysctl -w net.mpls.platform_labels=100000
         - sysctl -w net.mpls.conf.eth1.input=1
+        - sysctl -w net.ipv4.ip_forward=1
+        - ip link add RED type vrf table 100
+        - ip link set RED up
+        - ip link set eth2 master RED
+        - ip route add table 100 unreachable default metric 4278198272  
+    h1:
+      kind: linux
+      image: quay.io/frrouting/frr:10.7.1
+      cmd: sleep infinity          # same image, FRR not started
+      exec:
+        - ip addr add 10.10.1.10/24 dev eth1
+        - ip route replace default via 10.10.1.1 dev eth1
+    h2:
+      kind: linux
+      image: quay.io/frrouting/frr:10.7.1
+      cmd: sleep infinity
+      exec:
+        - ip addr add 10.10.2.10/24 dev eth1
+        - ip route replace default via 10.10.2.1 dev eth1
   links:
     - endpoints: ["pe1:eth1", "p1:eth1"]
     - endpoints: ["p1:eth2", "pe2:eth1"]
+    - endpoints: ["pe1:eth2", "h1:eth1"]
+    - endpoints: ["pe2:eth2", "h2:eth1"]
