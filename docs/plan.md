@@ -17,8 +17,8 @@ Updated when a step starts or finishes (planned / in progress / done).
 | R0 | 0.2 Ubuntu VM, SSH, VS Code | done | 2026-11-26 |
 | R0 | 0.3 Docker, Containerlab, MPLS kernel support, two-node lab | done | 2026-11-29 |
 | R0 | 0.4 Mini-lab: edge, core, edge (OSPF + LDP) | done | 2026-12-12 |
-| R0 | 0.5 One VPN, a host on each side (VRF RED, MP-BGP VPNv4) | in progress | 2026-12-12 |
-| R0 | 0.6 Memory, VM speed, reverse-path filter, R0 result | planned | |
+| R0 | 0.5 One VPN, a host on each side (VRF RED, MP-BGP VPNv4) | done | 2026-12-14 |
+| R0 | 0.6 Memory, VM speed, reverse-path filter, rebuild test, R0 result | planned | |
 | R1 to R5 | all | planned | |
 
 ## 1. How every build session runs
@@ -125,7 +125,7 @@ R4 needs only R2, so it can run before or without R3.
 | 0.3  | Install Docker and Containerlab; switch on the kernel's MPLS support; start a two-node test lab                                                       | Two containers ping each other                                     | 1     |
 | 0.4  | Mini-lab: edge, core, edge. Routing and label distribution between them                                                                               | Both edge–core LDP sessions are up, and a capture on an edge–core link shows edge-to-edge loopback pings carrying a label | 1.5   |
 | 0.5  | Add one VPN with a host on each side                                                                                                                  | Host reaches host; a capture on the core link shows two labels     | 1     |
-| 0.6  | Measure memory and VM responsiveness; check the reverse-path filter question and the traffic-control tool; write the R0 result                        | `verification.md` has the R0 entries and a go or fallback decision | 0.5   |
+| 0.6  | Measure memory and VM responsiveness; check the reverse-path filter question and the traffic-control tool; rebuild the lab from the repository (VRF RED and BGP come back, nothing retyped); write the R0 result | `verification.md` has the R0 entries, the rebuild test included, and a go or fallback decision | 0.75  |
 
 **Fallback:** if labelled forwarding does not work within the 6 hours, the core routers switch to Arista cEOS and R1 starts from there.
 
@@ -186,6 +186,7 @@ A short written go/no-go in `decisions.md`:
 ### Gate 2 (after R2)
 
 - Confirm R3 as 5G mobile backhaul, or move straight to R4.
+- Decide on the Cooja IoT customer (perspective from the professor's feedback, 2026-12-16; `report/perspectives.md`): a Cooja / Contiki-NG sensor network attached to its own VRF through a border router, with RPL attack detection at the edge. About 15–20 h. Check first: Cooja's RAM on the 7 GB VM, headless running, IPv6 (6VPE or NAT64), real-time speed.
 - Re-estimate R3 to R5 from your measured pace.
 
 ## 7. R3: mobile backhaul (25 h)
@@ -260,6 +261,7 @@ A short written go/no-go in `decisions.md`:
 | Route type delivered by FRR for OSPF customers | R2, step 2.5 | Document the difference from Cisco behaviour |
 | 5G core packaged as two lab nodes | R3, step 3.3 | Run it beside the lab and attach it by a bridge |
 | Queuing on the label's traffic-class bits | R4, step 4.3 | Apply QoS at the edge before labelling; say so in the report |
+| Cooja headless on the lab VM, bridged to a CE by `tunslip6` | before Gate 2 (only if the IoT customer is considered) | It stays a perspective |
 
 ## 11. Risks
 

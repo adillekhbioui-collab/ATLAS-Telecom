@@ -165,6 +165,25 @@ Full records: date, choice, reason, alternatives rejected. `CLAUDE.md` keeps the
 - **Reason:** understanding over coverage; the professor is told openly that the project is large and that time goes into understanding, not only implementing.
 - **Rejected:** pulling a second customer forward from R2 before 0.6 (Claude's suggestion, for demo value).
 
+## 2026-12-14: Step 0.5 closed early; the rebuild test moves into 0.6
+- **Whose:** Adil.
+- **Choice:** mark 0.5 done once its done-when was met (h1 reaches h2; two labels on the core link), without the guide's break-and-fix (RT 65000:999) and without a redeploy test. The redeploy test (`containerlab deploy --reconfigure`, nothing retyped, h1 pings h2) becomes part of 0.6.
+- **Reason:** time before the 2026-12-18 checkpoint. The RT fault was already explored in the MP-BGP visual and in chat, and the RD typo gave a real "what broke" case. The rebuild matters for Friday's live demo: FRR starts before the exec lines create VRF RED, an order never tested.
+- **Rejected:** doing the break-and-fix before closing 0.5 (the default in `plan.md` section 1).
+- **Costs accepted:** no hands-on RT fault; the explain-back (both PEs use label 144) understood but not written down.
+
+## 2026-12-14: Claude files the report screenshots
+- **Whose:** Adil.
+- **Choice:** until the checkpoint, every screenshot Adil pastes in a session is filed by Claude in `report/screenshots/` (numbered after the last file) and listed in `report/README.md` with the commands it shows, without being asked; Claude then says which shots from the step's report list are missing. Rule in `CLAUDE.md` ("How to work with me", "Keeping files current").
+- **Reason:** new sessions forgot the report, and screenshots pasted in chat were not saved.
+
+## 2026-12-16: Professor's perspectives: Cooja after R2, ns-3 for a later project
+- **Whose:** Adil, after Claude's research on the professor's suggestion (Cooja and ns-3 for security).
+- **Choice:** R3 stays 5G backhaul with Open5GS and UERANSIM. A Cooja IoT customer (sensor mesh bridged by `tunslip6` into its own VRF, RPL attack detection) becomes a real perspective, decided at Gate 2 after R2. ns-3 / 5G-LENA is presented as researched (how it would link, through TapBridge) but not done in this project; it is the first candidate for a follow-up project.
+- **Reason:** Cooja can be bridged into the real backbone with documented tools and fits the S8 track and the earlier ML IDS work; ns-3 live emulation is reported as unstable beyond a few bridged devices, needs ghost nodes for 5G-LENA, and would compete with R3 on a 7 GB VM.
+- **Rejected:** adding either simulator before R1 and R2 are done (breadth over depth).
+- **Details:** `report/perspectives.md`.
+
 ## Open
 - R3 as 5G mobile backhaul: confirm at Gate 2.
 - Ansible: decide at Gate 3.
