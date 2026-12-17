@@ -184,6 +184,14 @@ Full records: date, choice, reason, alternatives rejected. `CLAUDE.md` keeps the
 - **Rejected:** adding either simulator before R1 and R2 are done (breadth over depth).
 - **Details:** `report/perspectives.md`.
 
+## 2026-12-17: R0 result: go
+- **Whose:** Adil (criteria proposed by Claude, OK'd 2026-12-17).
+- **Choice:** the platform is accepted: FRR 10.7.1 on Containerlab in the `atlas-lab` VM (7 GB, 4 vCPU), Hyper-V and Memory integrity stay on, the Arista cEOS fallback is closed. R1 starts on this platform.
+- **Reason:** all three criteria passed (`docs/verification.md`, R0 result line). A cold rebuild from the repository restored VRF RED, BGP and host-to-host reachability with nothing typed (deploy 5.5 s). With 5 nodes the VM has 5.4 GiB available and no swap; FRR routers use about 34 MiB each, so the brief's full lab without the 5G core projects to about 5.2 GiB available (the brief had estimated 4 to 5 GB used). VMware runs in ULM mode through the Hyper-V API, with no measurable cost at this size. The cEOS fallback guarded against labelled forwarding failing in containers, which 0.4 and 0.5 disproved.
+- **Rejected:** turning Hyper-V off (BitLocker risk, decision 2026-11-13, and no measured need); raising the VM to 8 GB (no need yet).
+- **Costs accepted:** the 5G core's memory is unknown until Gate 2; thresholds (2 GB, 2 min) are chosen margins, not derived.
+- **Also found:** reverse-path filtering is off in the VM and in every container (`all`/`default` 0, inherited). Strict mode on the PEs blocks a spoofed customer source without affecting real traffic (tcpdump on h2, 2026-12-17). Not turned on in the lab: decided in R2.7 (core hardening).
+
 ## Open
 - R3 as 5G mobile backhaul: confirm at Gate 2.
 - Ansible: decide at Gate 3.

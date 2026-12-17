@@ -18,7 +18,7 @@ Updated when a step starts or finishes (planned / in progress / done).
 | R0 | 0.3 Docker, Containerlab, MPLS kernel support, two-node lab | done | 2026-11-29 |
 | R0 | 0.4 Mini-lab: edge, core, edge (OSPF + LDP) | done | 2026-12-12 |
 | R0 | 0.5 One VPN, a host on each side (VRF RED, MP-BGP VPNv4) | done | 2026-12-14 |
-| R0 | 0.6 Memory, VM speed, reverse-path filter, rebuild test, R0 result | planned | |
+| R0 | 0.6 Memory, VM speed, reverse-path filter, rebuild test, R0 result | done | 2026-12-17 |
 | R1 to R5 | all | planned | |
 
 ## 1. How every build session runs
